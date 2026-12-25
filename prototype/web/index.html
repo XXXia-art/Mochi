@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src blob:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>默词 Mochi · 唇语输入台</title><style>/*styles*/</style></head>
+<body>
+<header><div class="wrap bar"><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#6747df"/><path d="M7 17v3m5-8v13m6-17v20m6-16v12m5-8v4" stroke="white" stroke-width="2.8" stroke-linecap="round"/></svg>默词 <span>Mochi</span></div>
+<div class="tools"><span class="privacy"><i data-lucide="shield-check"></i>本地处理 · 无需麦克风</span><button class="bare" id="help"><i data-lucide="circle-help"></i>使用指南</button></div></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>唇语输入台</h1><p>先录两条口型不同的短语，再默念生成提示词。</p></div><div class="switch"><button id="train">录入口型</button><button id="recognize">唇语输入</button><button id="quiz">自测</button></div></section>
+<div class="grid">
+<section class="card capture">
+<div class="stage" id="stage">
+<video autoplay muted playsinline></video><canvas id="art"></canvas>
+<div class="hud"><span id="status">摄像头未开启</span><div class="tools"><button id="auto" hidden aria-pressed="false">闭嘴收尾 · 关</button><button id="off" hidden><i data-lucide="video-off"></i>关闭</button></div></div>
+<div class="corner"></div><div class="corner right"></div><div class="corner low"></div><div class="corner right low"></div>
+<button id="on"><i data-lucide="video"></i><span>开启摄像头</span></button>
+<div id="cue" hidden></div><div id="meter"></div></div>
+<div class="control"><div><strong id="target"></strong><p id="hint"></p></div><button class="primary" id="record" disabled><i data-lucide="scan-face"></i><span>开始录入</span></button></div>
+<p id="notice" role="status"></p>
+<div id="results"></div>
+</section>
+<section class="card library"><div class="title"><h2>我的短语 <small id="total"></small></h2><button class="bare accent" id="add"><i data-lucide="plus"></i>添加</button></div>
+<div id="items"></div>
+<div class="libfoot"><span id="count"></span><button class="bare" id="settings"><i data-lucide="settings-2"></i>数据管理</button></div>
+</section>
+</div>
+<section class="card editor"><div class="title"><h2><i data-lucide="square-pen"></i>输入草稿</h2><div class="tools"><span id="length">0 字</span><button class="bare" id="clear">清空</button></div></div>
+<textarea rows="3" id="draft" placeholder="识别后选择候选短语，或直接在这里编辑…" aria-label="输入草稿"></textarea>
+<div class="actions"><span>复制到 Skydive 或已有会话，也可预填 Codex 新对话</span><div class="tools"><button id="copy"><i data-lucide="copy"></i>复制</button><button id="codex" class="primary"><i data-lucide="terminal"></i>在 Codex 中打开<i data-lucide="arrow-up-right"></i></button></div></div></section>
+<footer>默词 Mochi · 个人短语实验版 <span>仅匹配已录入的口型</span></footer>
+</main>
+<dialog id="dialog"><div class="title"><h2 id="heading"></h2><button class="bare" id="close" aria-label="关闭弹窗"><i data-lucide="x"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<template id="guide">
+<h3>第一次使用</h3>
+<ol><li>用电脑上的新版 Chrome 或 Edge 打开此文件。选择短语，允许使用摄像头。建议正面、光线充足，保持坐姿稳定。</li>
+<li>点击「开始录入」，从自然闭嘴开始，无声做出引号内的口型，闭嘴后点结束。也可以按住空格，松开结束。每条录三遍，速度和幅度尽量一致。默念时嘴唇需要真的动起来。</li>
+<li>切换到「唇语输入」，用相同方式默念。点候选才会写入草稿。建议先用两三条口型差别大的短语测试，避免同音词。只有一条时容易误匹配。</li>
+<li>用铅笔自定义短口令和长文本，例如默念「跑一下」，输出完整测试要求。点短语图标可直接插入，无需摄像头。</li></ol>
+<h3>无声操作与自测</h3><p>开启摄像头后可选「闭嘴收尾」，点击开始后，动作结束闭嘴保持约 0.6 秒会尝试自动停止。长停顿会提前结束，最长采集 5 秒。按住空格时仍以松开为准。</p><p>录满至少两条后点「自测」。已录短语各测两次，还会加入未录过的口令，测试是否误匹配。请照提示做口型，结果仅统计本轮，不保存新样本。相近口型建议换成差别更大的词。</p><h3>在 Skydive 里使用</h3><p>「添加」中提供了 Skydive 口令示例。核对草稿，点击「复制」，在桌面应用里打开 Skydive 并选中文本框，按 ⌘V 或 Ctrl+V 粘贴。无需开麦。若已开启语音，先停止监听。Skydive 的屏幕访问与桌面控制权限由该应用单独管理。</p><h3>连接 Codex</h3><p>「在 Codex 中打开」通过 codex://new?prompt=… 将草稿交给已注册此协议的桌面应用。浏览器可能询问是否打开，链接可能被系统记录。请勿写入密钥。已有会话、网页或未响应时，请复制粘贴。</p>
+<h3>数据与局限</h3><p>这是个人口型匹配实验，无法听写自由句子。陌生口令也可能得到候选。相似口型、光线和角度变化都可能导致误判。按 Esc 取消采集，切换标签会关闭摄像头。视频帧只在本页处理，保存的是短语及数值特征。共用电脑请在数据管理中清除。草稿刷新即丢失。</p>
+<details><summary>组件与许可</summary><p>MediaPipe Tasks Vision · Google Face Landmarker · Lucide</p><pre><!--license--></pre></details></template>
+<!--assets--><script>/*code*/</script></body></html>

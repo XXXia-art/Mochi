@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>默词 · 普通话唇读实验台</title>
+    <style>
+      :root {
+        --accent: #6343d9;
+        --ink: #211d37;
+        --sub: #69677f;
+        --stroke: #e4e1ef;
+        --light: #f5f4fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f7fb;
+        color: var(--ink);
+        font:
+          15px/1.6 'PingFang SC',
+          'Microsoft YaHei',
+          'Noto Sans CJK SC',
+          sans-serif;
+      }
+      header {
+        border-bottom: 1px solid var(--stroke);
+        background: white;
+      }
+      main,
+      .bar {
+        width: min(1080px, 94%);
+        margin: auto;
+      }
+      .bar,
+      .line,
+      .row,
+      .tabs,
+      button,
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+      .bar,
+      .line {
+        justify-content: space-between;
+      }
+      .bar {
+        height: 68px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .logo {
+        gap: 10px;
+        font-size: 19px;
+        color: var(--ink);
+        font-weight: 750;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 28px 0 5px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0;
+      }
+      p {
+        margin: 4px 0;
+        color: var(--sub);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 18px;
+        margin-top: 22px;
+      }
+      section {
+        background: #fff;
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        min-width: 0;
+        padding: 22px;
+      }
+      .stage {
+        position: relative;
+        background: radial-gradient(ellipse at center, #34295a, #17132c);
+        border-radius: 12px;
+        overflow: hidden;
+        color: #eee9ff;
+        height: 318px;
+        display: grid;
+        place-items: center;
+      }
+      #idle {
+        text-align: center;
+      }
+      #idle svg {
+        width: min(245px, 75%);
+      }
+      #idle p {
+        color: #d8d1f5;
+        margin-top: 9px;
+        font-size: 13px;
+      }
+      #screen {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        object-fit: contain;
+        transform: scaleX(-1);
+      }
+      #rec {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        font-size: 13px;
+        background: #101022be;
+        border-radius: 7px;
+        padding: 6px 12px;
+      }
+      .cam {
+        padding: 12px;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        padding: 10px 16px;
+        border: 1px solid var(--stroke);
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 550;
+        gap: 7px;
+        justify-content: center;
+        background: #fff;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:hover:enabled {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+      }
+      button.primary:hover:enabled {
+        background: #4d2ec0;
+        color: white;
+      }
+      .row,
+      .line {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .cam .row {
+        margin: 15px 5px 6px;
+      }
+      #capture {
+        flex: 1;
+      }
+      #capture.recording {
+        background: #af3447;
+        border-color: #af3447;
+      }
+      button,
+      textarea,
+      input {
+        outline-offset: 2px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+      }
+      .tabs {
+        background: #efedf7;
+        padding: 4px;
+        border-radius: 11px;
+      }
+      .tabs button {
+        flex: 1;
+        border: 0;
+        color: var(--sub);
+        background: none;
+        font-size: 14px;
+      }
+      .tabs button[aria-pressed='true'] {
+        background: white;
+        box-shadow: 0 1px 3px #33226611;
+        color: var(--accent);
+      }
+      small,
+      .small {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      #modeInfo {
+        margin: 14px 0;
+      }
+      #text {
+        font-size: 22px;
+        line-height: 1.5;
+        min-height: 55px;
+        overflow-wrap: anywhere;
+        margin: 14px 0 10px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #status {
+        padding: 10px 13px;
+        background: #f0edfe;
+        color: #563eac;
+        border-radius: 9px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      #more {
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      #status.error {
+        background: #fff1ee;
+        color: #982e22;
+      }
+      textarea,
+      input {
+        border: 1px solid var(--stroke);
+        background: #fcfcfe;
+        border-radius: 10px;
+        padding: 12px;
+        width: 100%;
+        min-width: 0;
+      }
+      textarea {
+        resize: vertical;
+        line-height: 1.6;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--accent);
+      }
+      details {
+        margin: 13px 0;
+      }
+      .train {
+        margin: 18px 0 24px;
+      }
+      .train .row {
+        margin: 14px 0;
+      }
+      .train strong {
+        font-size: 14px;
+        color: var(--accent);
+      }
+      #label {
+        flex: 1;
+        min-width: 180px;
+      }
+      #clear {
+        margin-left: auto;
+        color: #8a324c;
+      }
+      #result {
+        color: var(--accent);
+        white-space: pre-line;
+      }
+      footer {
+        color: var(--sub);
+        font-size: 12px;
+        text-align: center;
+        margin: 18px 0 30px;
+      }
+      @media (max-width: 790px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          height: min(300px, 65vw);
+        }
+        h1 {
+          font-size: 24px;
+        }
+        .bar .small {
+          font-size: 11px;
+        }
+        .train .row > button {
+          flex: 1;
+          font-size: 13px;
+          padding: 9px;
+        }
+        .train #label {
+          flex-basis: 100%;
+        }
+        section {
+          padding: 16px;
+        }
+        #clear {
+          flex-basis: 100%;
+        }
+      }
+      #more {
+        white-space: pre-line;
+      }
+      #guideCard {
+        border-radius: 12px;
+        background: #f1effc;
+        margin: 14px 0 0;
+        padding: 14px 16px;
+      }
+      #guideText {
+        font-size: 20px;
+        font-weight: 650;
+        line-height: 1.6;
+      }
+      #guideCard .small {
+        margin: 0 0 5px;
+      }
+      #guideTitle {
+        color: #603dcb;
+        font-size: 13px;
+      }
+      #guideBar {
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #scoreboard {
+        background: #f5f4fa;
+        border-radius: 10px;
+        padding: 14px;
+        margin: 14px 0;
+      }
+      #scoreboard p {
+        line-height: 1.7;
+      }
+      #guide {
+        padding: 3px 9px;
+        font-size: 13px;
+        color: var(--accent);
+      }
+      #test {
+        font-weight: 600;
+      }
+      #guideTake {
+        align-self: stretch;
+      }
+      @media (max-width: 640px) {
+        .train .row #label {
+          flex-basis: 100%;
+        }
+        #guideText {
+          font-size: 17px;
+        }
+        #guideBar {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="logo">
+          <svg width="34" height="34" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="12" fill="#6747df" />
+            <path
+              d="M7 17v3m5-8v13m6-17v20m6-16v12m5-8v4"
+              stroke="white"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            /></svg
+          >默词 Mochi
+        </div>
+        <div class="small">本机识别 · 不使用麦克风</div>
+      </div>
+    </header>
+    <main>
+      <h1>普通话唇读实验台</h1>
+      <p>正对镜头，清楚地做出中文口型。建议每次 2 到 5 秒，先测短句。</p>
+      <div class="grid">
+        <section class="cam">
+          <div class="stage">
+            <div id="idle">
+              <svg viewBox="0 0 280 110" fill="none">
+                <defs>
+                  <linearGradient id="color">
+                    <stop stop-color="#9386ff" />
+                    <stop offset=".5" stop-color="#f8b6ec" />
+                    <stop offset="1" stop-color="#978eff" />
+                  </linearGradient>
+                </defs>
+                <g id="traces" stroke="url(#color)"></g>
+              </svg>
+              <p>只有开始采集的画面才会用于识别</p>
+            </div>
+            <video id="screen" autoplay muted playsinline hidden></video><span id="rec">摄像头未开启</span>
+          </div>
+          <div class="row">
+            <button id="on">开启摄像头</button><button id="capture" class="primary" disabled>开始采集</button>
+          </div>
+        </section>
+        <section>
+          <div class="tabs">
+            <button id="free" aria-pressed="true">自由听写</button
+            ><button id="known" aria-pressed="false">限定口令</button>
+          </div>
+          <div id="modeInfo" class="small">
+            直接从口型预测汉字，不提供原句。自由听写容易出错，请逐字核对。
+          </div>
+          <details id="dictionary" hidden>
+            <summary>编辑可选口令</summary>
+            <textarea id="phrases" rows="4" aria-label="可选口令，每行一句">__PHRASES__</textarea
+            ><small>每行一句，使用汉字，尽量避免发音相近的表达。</small>
+          </details>
+          <div id="status" role="status">准备就绪，请先开启摄像头。</div>
+          <div id="text"></div>
+          <div id="more" class="small"></div>
+          <p id="hint" class="small">
+            下方会单独列出证据较强的字。□ 表示证据不足或字表中缺字。保留的字也可能有误。
+          </p>
+        </section>
+      </div>
+      <section class="train">
+        <div class="line">
+          <h2>个人校准</h2>
+          <strong id="counts">学习 0 · 验证 0</strong>
+        </div>
+        <div id="guideBar" class="line">
+          <p class="small">用你自己的无声样本训练。建议 12 句学习，4 句验证，然后换新句独立测试。</p>
+          <button id="guide">使用引导练习</button>
+        </div>
+        <div id="guideCard" hidden>
+          <div id="guideTitle"></div>
+          <div id="guideText"></div>
+          <p id="guideHint" class="small"></p>
+          <button class="primary" id="guideTake" disabled>确认录入</button>
+        </div>
+        <div class="row" id="manual">
+          <input
+            id="label"
+            maxlength="64"
+            placeholder="填写刚才默念的原句，不要照抄误识别的字"
+            aria-label="原句"
+          /><button id="learn" disabled>加入学习</button><button id="validate" disabled>加入验证</button
+          ><button id="test" disabled>独立测试</button>
+        </div>
+        <div class="row">
+          <button id="train" class="primary" disabled>校准并验证</button
+          ><button id="export" disabled>下载校准文件</button><button id="clear">清空本轮数据</button>
+        </div>
+        <p id="result" role="status"></p>
+        <div id="scoreboard" hidden>
+          <div class="line"><b>独立测试 · 字错误率</b><button id="saveReport">保存汇总</button></div>
+          <p id="score"></p>
+          <p id="rawScore" class="small"></p>
+          <p id="supportScore" class="small"></p>
+          <p class="small">左侧为原模型，右侧为当前模型。数值越低越好。开始测试后会锁定本轮校准。</p>
+        </div>
+        <details>
+          <summary>怎么判断识别是否改善</summary>
+          <p>
+            先用同一环境下的独立句子记录基线。校准时只更新小型校准层，以直接解码的验证字错误率决定是否启用。最后再换没参与学习或验证的新句测试，避免只记住口令。限定口令和自由听写要分别测试。
+          </p>
+        </details>
+      </section>
+      <footer>
+        画面只传到本机回环地址。样本特征保存在本次程序内存，退出服务会丢失。校准文件含个人信息，请妥善保管。
+      </footer>
+    </main>
+    <canvas hidden id="buffer"></canvas>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const practice = __PRACTICE__
+      let guided = false
+      const percent = (n) => (100 * n).toFixed(1) + '%'
+      function step() {
+        const count = tally.test?.clips || 0
+        if (!count && (tally.train || 0) < practice.train.length) return ['train', tally.train || 0]
+        if (!count && (tally.valid || 0) < practice.valid.length) return ['valid', tally.valid || 0]
+        if (!count && !tally.fitted) return ['fit', 0]
+        if (count < practice.test.length) return ['test', count]
+        return ['done', 0]
+      }
+      function progressCard(locked) {
+        $('guide').disabled = locked
+        $('guide').textContent = guided ? '切回手动录入' : '使用引导练习'
+        $('manual').style.display = guided ? 'none' : 'flex'
+        $('guideCard').hidden = !guided
+        if (guided) {
+          const [part, n] = step()
+          const active = !!practice[part]
+          $('guideTitle').textContent = active
+            ? { train: '学习', valid: '验证', test: '独立测试' }[part] +
+              ' · ' +
+              (n + 1) +
+              ' / ' +
+              practice[part].length
+            : '个人校准'
+          $('guideText').textContent = active
+            ? practice[part][n]
+            : part === 'fit'
+              ? '学习和验证样本已就绪'
+              : '本轮自测完成'
+          $('guideHint').textContent = active
+            ? sample
+              ? '如果口型与原句一致，确认录入。念错可直接重新采集。'
+              : '开启摄像头，点击开始采集，默念这句话后结束采集。原句不会传入解码器。'
+            : part === 'fit'
+              ? '点击校准，再用全新的句子测试。'
+              : '请查看下方测试汇总。'
+          $('guideTake').hidden = part === 'done'
+          $('guideTake').disabled = locked || (active && !sample)
+          $('guideTake').textContent =
+            part === 'fit' ? '校准并验证' : part === 'test' ? '确认原句并计分' : '确认录入'
+        }
+        const t = tally.test
+        $('scoreboard').hidden = !t?.clips
+        if (t?.clips) {
+          $('score').textContent =
+            '自由听写 ' +
+            percent(t.cer.base_final) +
+            ' → ' +
+            percent(t.cer.current_final) +
+            ' · 整句全对 ' +
+            t.exact.base_final +
+            ' → ' +
+            t.exact.current_final +
+            ' 句'
+          $('supportScore').textContent =
+            '当前输出 ' +
+            t.support.output +
+            ' 字，保守标字保留 ' +
+            t.support.kept +
+            ' 字，其中 ' +
+            t.support.correct +
+            ' 字对齐正确。'
+          $('rawScore').textContent =
+            '直接解码 ' +
+            percent(t.cer.base_direct) +
+            ' → ' +
+            percent(t.cer.current_direct) +
+            ' · 共 ' +
+            t.clips +
+            ' 段，' +
+            t.characters +
+            ' 字' +
+            (tally.active ? '' : ' · 当前未启用校准，两列相同')
+        }
+      }
+      function saveBlob(data, filename) {
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(data)
+        a.download = filename
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+      }
+      for (let i = 0; i <= 20; i++) {
+        const k = i / 20
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        path.setAttribute(
+          'd',
+          'M8 56 Q64 ' +
+            (53 - 23 * k) +
+            ' 98 ' +
+            (52 - 36 * k) +
+            ' Q117 ' +
+            (50 - 41 * k) +
+            ' 140 ' +
+            (49 - 24 * k) +
+            ' Q163 ' +
+            (50 - 41 * k) +
+            ' 182 ' +
+            (52 - 36 * k) +
+            ' Q216 ' +
+            (53 - 23 * k) +
+            ' 272 56 Q140 ' +
+            (72 + 77 * k) +
+            ' 8 56Z',
+        )
+        path.setAttribute('opacity', i == 20 ? 0.97 : 0.36)
+        $('traces').append(path)
+      }
+      const video = $('screen'),
+        canvas = $('buffer'),
+        ctx = canvas.getContext('2d', { alpha: false })
+      let stream = null,
+        recording = null,
+        busy = false,
+        mode = 'free',
+        sample = '',
+        tally = {},
+        opening = 0
+      const status = (s, error = false) => {
+        $('status').textContent = s
+        $('status').classList.toggle('error', error)
+      }
+      const header = (...values) => {
+        const a = new ArrayBuffer(4 * values.length)
+        values.forEach((x, i) => new DataView(a).setUint32(i * 4, x, true))
+        return a
+      }
+      async function request(path, body = '') {
+        const resp = await fetch('/' + path, { method: 'POST', headers: { 'X-Mochi': '__TOKEN__' }, body })
+        if (path === 'export' && resp.ok) return resp.blob()
+        const data = await resp.json()
+        if (!resp.ok) throw Error(data.error || '操作失败')
+        return data
+      }
+      function controls() {
+        const locked = busy || !!recording
+        $('counts').textContent =
+          '学习 ' +
+          (tally.train || 0) +
+          ' · 验证 ' +
+          (tally.valid || 0) +
+          ' · 测试 ' +
+          (tally.test?.clips || 0) +
+          (tally.active ? ' · 听写已校准' : '')
+        $('on').textContent = stream ? '关闭摄像头' : '开启摄像头'
+        $('capture').classList.toggle('recording', !!recording)
+        $('capture').textContent = recording ? '结束并识别' : '开始采集'
+        $('capture').disabled = !stream || busy
+        $('free').disabled = locked
+        $('known').disabled = $('phrases').disabled = locked || guided
+        const sealed = !!tally.test?.clips
+        $('train').textContent = '校准并验证 · 最多 ' + (tally.epochs || 5) + ' 轮'
+        $('test').disabled = mode !== 'free' || locked || !sample || !$('label').value.trim()
+        $('learn').disabled = $('validate').disabled = sealed || locked || !sample || !$('label').value.trim()
+        $('train').disabled =
+          sealed || locked || !tally.train || !tally.valid || (guided && step()[0] !== 'fit')
+        $('export').disabled = locked || !tally.download
+        $('clear').disabled = locked
+        progressCard(locked)
+      }
+      function setMode(name) {
+        mode = name
+        $('free').setAttribute('aria-pressed', mode === 'free')
+        $('known').setAttribute('aria-pressed', mode === 'known')
+        $('dictionary').hidden = name !== 'known'
+        $('modeInfo').textContent =
+          name === 'known'
+            ? '只用原模型和口令表，不套用个人校准。相似口型请人工确认。'
+            : '直接从口型预测汉字，不提供原句。自由听写容易出错，请逐字核对。'
+        $('hint').hidden = name === 'known'
+        if (name === 'known') $('dictionary').open = true
+        clearPrediction()
+        status(stream ? '请开始采集。' : '请先开启摄像头。')
+      }
+      function clearPrediction() {
+        $('text').textContent = $('more').textContent = $('label').value = sample = ''
+        controls()
+      }
+      function endCamera() {
+        opening++
+        if (recording) {
+          clearTimeout(recording.timer)
+          recording = null
+          status('已取消本次采集。')
+        }
+        stream?.getTracks().forEach((t) => t.stop())
+        stream = null
+        video.srcObject = null
+        video.hidden = true
+        $('idle').hidden = false
+        canvas.width = canvas.height = 1
+        $('rec').textContent = '摄像头未开启'
+        controls()
+      }
+      $('on').onclick = async () => {
+        if (stream) {
+          endCamera()
+          return
+        }
+        const token = ++opening
+        $('on').disabled = true
+        try {
+          const s = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+              width: { ideal: 640 },
+              height: { ideal: 480 },
+              facingMode: 'user',
+              frameRate: { ideal: 30 },
+            },
+          })
+          if (token !== opening) {
+            s.getTracks().forEach((t) => t.stop())
+            return
+          }
+          stream = s
+          video.srcObject = s
+          await video.play()
+          if (token !== opening) return
+          video.hidden = false
+          $('idle').hidden = true
+          s.getVideoTracks()[0].onended = endCamera
+          $('rec').textContent = '仅预览'
+          status('点击开始，默念后点击结束。最多采集 7 秒。')
+        } catch (e) {
+          endCamera()
+          status('无法开启摄像头，请检查权限和设备占用。', true)
+        } finally {
+          $('on').disabled = false
+          controls()
+        }
+      }
+      function start() {
+        if (!stream || busy || recording) return
+        const choices =
+          mode === 'free'
+            ? []
+            : $('phrases')
+                .value.split(/\r?\n/)
+                .map((s) => s.trim())
+                .filter(Boolean)
+        if (mode === 'known' && !choices.length) {
+          status('请至少填写一条口令。', true)
+          return
+        }
+        clearPrediction()
+        const k = Math.min(1, 800 / Math.max(video.videoWidth, video.videoHeight))
+        canvas.width = Math.round(video.videoWidth * k)
+        canvas.height = Math.round(video.videoHeight * k)
+        const sess = { start: performance.now(), frames: [], choices }
+        recording = sess
+        controls()
+        status('正在采集，请做口型。')
+        function grab() {
+          if (recording !== sess) return
+          const ms = Math.round(performance.now() - sess.start)
+          if (ms >= 7000) {
+            finish()
+            return
+          }
+          $('rec').textContent = '采集中 · ' + (ms / 1000).toFixed(1) + ' s'
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+          sess.frames.push(
+            new Promise((resolve) => canvas.toBlob((b) => resolve([ms, b]), 'image/jpeg', 0.89)),
+          )
+          sess.timer = setTimeout(grab, Math.max(12, sess.frames.length * 40 - ms))
+        }
+        grab()
+      }
+      async function finish() {
+        const sess = recording
+        if (!sess) return
+        clearTimeout(sess.timer)
+        recording = null
+        busy = true
+        controls()
+        $('rec').textContent = '仅预览'
+        status('正在本机识别…')
+        try {
+          const list = new TextEncoder().encode(JSON.stringify(sess.choices))
+          const parts = [header(list.length), list]
+          for (const [ms, b] of await Promise.all(sess.frames)) {
+            if (b) parts.push(header(ms, b.size), b)
+          }
+          const res = await request('clip', new Blob(parts))
+          sample = res.sample
+          const messages = {
+            unknown: '没有可靠匹配，请重新默念。',
+            ambiguous: '口令相近，请核对候选。',
+            candidate: '找到口令候选，请确认。',
+            review: '自由听写结果，请逐字核对。',
+            uncertain: '口型证据不足，请重试。',
+          }
+          if (guided && practice[step()[0]]) {
+            status('已完成识别。确认默念无误后再录入。')
+            return
+          }
+          status(messages[res.state])
+          $('text').textContent = res.text || ''
+          $('more').textContent = [
+            res.supported ? '证据较强 · ' + res.supported : '',
+            res.direct && res.direct !== res.text ? '直接解码 · ' + res.direct : '',
+            ...res.candidates.filter((s) => s !== res.text).map((t) => '候选 · ' + t),
+          ]
+            .filter(Boolean)
+            .join('\n')
+        } catch (e) {
+          status(e.message, true)
+        } finally {
+          busy = false
+          controls()
+        }
+      }
+      $('free').onclick = () => setMode('free')
+      $('known').onclick = () => setMode('known')
+      $('capture').onclick = () => (recording ? finish() : start())
+      $('label').oninput = controls
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) endCamera()
+      })
+      window.addEventListener('pagehide', endCamera)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && recording) endCamera()
+      })
+      async function action(type, part, reference) {
+        if (recording || busy) return
+        if (type === 'clear' && !confirm('清除本次样本和本次校准结果？已下载的文件不受影响。')) return
+        if (
+          part === 'test' &&
+          !tally.test?.clips &&
+          !guided &&
+          !confirm('开始独立测试会锁定本轮学习和校准。确认已完成校准并使用了新句子？')
+        )
+          return
+        if (type === 'fit') {
+          clearPrediction()
+          $('result').textContent = '正在校准并逐轮验证…'
+          endCamera()
+        }
+        busy = true
+        controls()
+        try {
+          const r = await request(type, JSON.stringify({ part, text: reference ?? $('label').value, sample }))
+          if (type === 'export') {
+            saveBlob(r, 'mochi-personal.pt')
+          } else {
+            tally = r
+            if (type === 'add') {
+              sample = ''
+              $('label').value = ''
+              $('result').textContent = r.comparison
+                ? '原模型 · ' +
+                  (r.comparison.original || '未识别') +
+                  '\n当前模型 · ' +
+                  (r.comparison.current || '未识别')
+                : '已加入本次实验，未保存原始视频。'
+              if (guided) status('已录入，请看下一步。')
+            }
+            if (type === 'clear') {
+              clearPrediction()
+              $('result').textContent = '已清空。'
+              status('可以重新开始。')
+            }
+            if (type === 'fit') {
+              const rep = r.report
+              const pct = (n) => (n * 100).toFixed(1) + '%'
+              $('result').textContent =
+                '验证集直接解码字错误率 ' +
+                pct(rep.base.cer) +
+                ' → ' +
+                pct(rep.best.cer) +
+                '。' +
+                (rep.saved
+                  ? '已启用第 ' + rep.chosen + ' 轮，可下载校准文件。'
+                  : rep.kept_previous
+                    ? '保留上次校准。'
+                    : '没有改善，保留原状态。')
+            }
+          }
+        } catch (e) {
+          $('result').textContent = e.message
+        } finally {
+          busy = false
+          controls()
+        }
+      }
+      $('guide').onclick = () => {
+        guided = !guided
+        setMode('free')
+        controls()
+      }
+      $('guideTake').onclick = () => {
+        const [part, n] = step()
+        if (part === 'fit') action('fit')
+        else if (practice[part]) action('add', part, practice[part][n])
+      }
+      $('test').onclick = () => action('add', 'test')
+      $('saveReport').onclick = () =>
+        saveBlob(
+          new Blob(
+            [
+              JSON.stringify(
+                {
+                  learning: tally.train,
+                  validation: tally.valid,
+                  epochs: tally.epochs,
+                  calibrated: tally.active,
+                  result: tally.test,
+                },
+                null,
+                2,
+              ),
+            ],
+            { type: 'application/json' },
+          ),
+          'mochi-scores.json',
+        )
+      $('learn').onclick = () => action('add', 'train')
+      $('validate').onclick = () => action('add', 'valid')
+      $('train').onclick = () => action('fit')
+      $('export').onclick = () => action('export')
+      $('clear').onclick = () => action('clear')
+      action('status')
+    </script>
+  </body>
+</html>

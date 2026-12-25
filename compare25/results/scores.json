@@ -1,0 +1,725 @@
+{
+  "clips": 60,
+  "speakers": 10,
+  "characters": 406,
+  "results": {
+    "official": {
+      "errors": 186,
+      "cer": 45.8128078817734,
+      "exact": 9,
+      "out_chars": 414,
+      "sub": 172,
+      "delete": 3,
+      "insert": 11,
+      "pinyin_errors": 153,
+      "pinyin_er": 37.68472906403941
+    },
+    "current": {
+      "errors": 175,
+      "cer": 43.10344827586207,
+      "exact": 11,
+      "out_chars": 417,
+      "sub": 158,
+      "delete": 3,
+      "insert": 14,
+      "pinyin_errors": 142,
+      "pinyin_er": 34.97536945812808
+    },
+    "greedy": {
+      "errors": 214,
+      "cer": 52.70935960591133,
+      "exact": 1,
+      "out_chars": 406,
+      "sub": 202,
+      "delete": 6,
+      "insert": 6
+    },
+    "official6_60": {
+      "errors": 192,
+      "cer": 47.29064039408867,
+      "exact": 9,
+      "out_chars": 417,
+      "sub": 175,
+      "delete": 3,
+      "insert": 14
+    },
+    "official6_24": {
+      "errors": 192,
+      "cer": 47.29064039408867,
+      "exact": 9,
+      "out_chars": 417,
+      "sub": 175,
+      "delete": 3,
+      "insert": 14
+    },
+    "forward6": {
+      "errors": 192,
+      "cer": 47.29064039408867,
+      "exact": 9,
+      "out_chars": 417,
+      "sub": 175,
+      "delete": 3,
+      "insert": 14
+    },
+    "reverse6": {
+      "errors": 191,
+      "cer": 47.04433497536946,
+      "exact": 10,
+      "out_chars": 418,
+      "sub": 173,
+      "delete": 3,
+      "insert": 15
+    },
+    "ctc10": {
+      "errors": 174,
+      "cer": 42.857142857142854,
+      "exact": 11,
+      "out_chars": 419,
+      "sub": 157,
+      "delete": 2,
+      "insert": 15
+    },
+    "reranked6": {
+      "errors": 175,
+      "cer": 43.10344827586207,
+      "exact": 11,
+      "out_chars": 417,
+      "sub": 158,
+      "delete": 3,
+      "insert": 14
+    },
+    "same_features": {
+      "errors": 175,
+      "cer": 43.10344827586207,
+      "exact": 11,
+      "out_chars": 417,
+      "sub": 158,
+      "delete": 3,
+      "insert": 14
+    },
+    "same_tensor": {
+      "errors": 175,
+      "cer": 43.10344827586207,
+      "exact": 11,
+      "out_chars": 417,
+      "sub": 158,
+      "delete": 3,
+      "insert": 14
+    },
+    "forward6_60": {
+      "errors": 192,
+      "cer": 47.29064039408867,
+      "exact": 9,
+      "out_chars": 417,
+      "sub": 175,
+      "delete": 3,
+      "insert": 14
+    },
+    "forward40_60": {
+      "errors": 186,
+      "cer": 45.8128078817734,
+      "exact": 9,
+      "out_chars": 414,
+      "sub": 172,
+      "delete": 3,
+      "insert": 11
+    },
+    "reranked40_60": {
+      "errors": 178,
+      "cer": 43.8423645320197,
+      "exact": 11,
+      "out_chars": 414,
+      "sub": 164,
+      "delete": 3,
+      "insert": 11
+    },
+    "geometry": {
+      "errors": 188,
+      "cer": 46.30541871921182,
+      "exact": 10,
+      "out_chars": 415,
+      "sub": 173,
+      "delete": 3,
+      "insert": 12
+    }
+  },
+  "raw_official": {
+    "errors": 189,
+    "characters": 410,
+    "cer": 46.09756097560975
+  },
+  "model_validation": {
+    "input_max": 0.0005533695220947266,
+    "logit_max": 0.0014047622680664062,
+    "hidden_max": 0.0012459754943847656,
+    "frames": 3971,
+    "argmax_diff": 0,
+    "avg_abs_logit_diff": 4.740149203303493e-06
+  },
+  "paired": [
+    {
+      "a": "official",
+      "b": "current",
+      "changed": 18,
+      "better": 8,
+      "equal": 47,
+      "worse": 5,
+      "errors_delta": -11,
+      "pp": -2.70935960591133,
+      "speaker_bootstrap_95_pp": [
+        -5.641025641025641,
+        0.0
+      ],
+      "speakers_better": 6,
+      "speakers_worse": 2
+    },
+    {
+      "a": "official",
+      "b": "official6_60",
+      "changed": 5,
+      "better": 0,
+      "equal": 57,
+      "worse": 3,
+      "errors_delta": 6,
+      "pp": 1.477832512315271,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        3.9408866995073892
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 2
+    },
+    {
+      "a": "official6_60",
+      "b": "official6_24",
+      "changed": 0,
+      "better": 0,
+      "equal": 60,
+      "worse": 0,
+      "errors_delta": 0,
+      "pp": 0.0,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 0
+    },
+    {
+      "a": "official6_24",
+      "b": "forward6",
+      "changed": 0,
+      "better": 0,
+      "equal": 60,
+      "worse": 0,
+      "errors_delta": 0,
+      "pp": 0.0,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 0
+    },
+    {
+      "a": "forward6",
+      "b": "reverse6",
+      "changed": 13,
+      "better": 5,
+      "equal": 51,
+      "worse": 4,
+      "errors_delta": -1,
+      "pp": -0.24630541871921183,
+      "speaker_bootstrap_95_pp": [
+        -1.9753086419753085,
+        1.466992665036675
+      ],
+      "speakers_better": 4,
+      "speakers_worse": 3
+    },
+    {
+      "a": "reverse6",
+      "b": "ctc10",
+      "changed": 9,
+      "better": 6,
+      "equal": 53,
+      "worse": 1,
+      "errors_delta": -17,
+      "pp": -4.187192118226601,
+      "speaker_bootstrap_95_pp": [
+        -7.542693843823165,
+        -1.2106537530266344
+      ],
+      "speakers_better": 6,
+      "speakers_worse": 1
+    },
+    {
+      "a": "ctc10",
+      "b": "reranked6",
+      "changed": 2,
+      "better": 0,
+      "equal": 59,
+      "worse": 1,
+      "errors_delta": 1,
+      "pp": 0.24630541871921183,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        0.75
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 1
+    },
+    {
+      "a": "reranked6",
+      "b": "same_features",
+      "changed": 0,
+      "better": 0,
+      "equal": 60,
+      "worse": 0,
+      "errors_delta": 0,
+      "pp": 0.0,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 0
+    },
+    {
+      "a": "same_features",
+      "b": "same_tensor",
+      "changed": 0,
+      "better": 0,
+      "equal": 60,
+      "worse": 0,
+      "errors_delta": 0,
+      "pp": 0.0,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 0
+    },
+    {
+      "a": "same_tensor",
+      "b": "current",
+      "changed": 0,
+      "better": 0,
+      "equal": 60,
+      "worse": 0,
+      "errors_delta": 0,
+      "pp": 0.0,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 0
+    },
+    {
+      "a": "official",
+      "b": "forward40_60",
+      "changed": 0,
+      "better": 0,
+      "equal": 60,
+      "worse": 0,
+      "errors_delta": 0,
+      "pp": 0.0,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 0
+    },
+    {
+      "a": "forward40_60",
+      "b": "forward6_60",
+      "changed": 5,
+      "better": 0,
+      "equal": 57,
+      "worse": 3,
+      "errors_delta": 6,
+      "pp": 1.477832512315271,
+      "speaker_bootstrap_95_pp": [
+        0.0,
+        3.9408866995073892
+      ],
+      "speakers_better": 0,
+      "speakers_worse": 2
+    },
+    {
+      "a": "reranked40_60",
+      "b": "reranked6",
+      "changed": 13,
+      "better": 6,
+      "equal": 51,
+      "worse": 3,
+      "errors_delta": -3,
+      "pp": -0.7389162561576355,
+      "speaker_bootstrap_95_pp": [
+        -3.597122302158273,
+        2.696078431372549
+      ],
+      "speakers_better": 5,
+      "speakers_worse": 2
+    },
+    {
+      "a": "forward6",
+      "b": "current",
+      "changed": 15,
+      "better": 8,
+      "equal": 50,
+      "worse": 2,
+      "errors_delta": -17,
+      "pp": -4.187192118226601,
+      "speaker_bootstrap_95_pp": [
+        -6.713004596322942,
+        -1.70316301703163
+      ],
+      "speakers_better": 7,
+      "speakers_worse": 1
+    }
+  ],
+  "by_speaker": {
+    "Fdx": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 41,
+      "results": {
+        "official": {
+          "errors": 14,
+          "cer": 34.146341463414636,
+          "exact": 2,
+          "out_chars": 42,
+          "sub": 13,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 12,
+          "pinyin_er": 29.26829268292683
+        },
+        "current": {
+          "errors": 14,
+          "cer": 34.146341463414636,
+          "exact": 2,
+          "out_chars": 41,
+          "sub": 12,
+          "delete": 1,
+          "insert": 1,
+          "pinyin_errors": 11,
+          "pinyin_er": 26.829268292682926
+        }
+      }
+    },
+    "Fhy": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 41,
+      "results": {
+        "official": {
+          "errors": 31,
+          "cer": 75.60975609756098,
+          "exact": 0,
+          "out_chars": 44,
+          "sub": 28,
+          "delete": 0,
+          "insert": 3,
+          "pinyin_errors": 27,
+          "pinyin_er": 65.85365853658537
+        },
+        "current": {
+          "errors": 30,
+          "cer": 73.17073170731707,
+          "exact": 0,
+          "out_chars": 44,
+          "sub": 27,
+          "delete": 0,
+          "insert": 3,
+          "pinyin_errors": 26,
+          "pinyin_er": 63.41463414634146
+        }
+      }
+    },
+    "Flrm": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 40,
+      "results": {
+        "official": {
+          "errors": 13,
+          "cer": 32.5,
+          "exact": 1,
+          "out_chars": 41,
+          "sub": 12,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 10,
+          "pinyin_er": 25.0
+        },
+        "current": {
+          "errors": 12,
+          "cer": 30.0,
+          "exact": 1,
+          "out_chars": 41,
+          "sub": 11,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 9,
+          "pinyin_er": 22.5
+        }
+      }
+    },
+    "Fpxj": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 40,
+      "results": {
+        "official": {
+          "errors": 17,
+          "cer": 42.5,
+          "exact": 1,
+          "out_chars": 39,
+          "sub": 16,
+          "delete": 1,
+          "insert": 0,
+          "pinyin_errors": 15,
+          "pinyin_er": 37.5
+        },
+        "current": {
+          "errors": 18,
+          "cer": 45.0,
+          "exact": 1,
+          "out_chars": 40,
+          "sub": 18,
+          "delete": 0,
+          "insert": 0,
+          "pinyin_errors": 15,
+          "pinyin_er": 37.5
+        }
+      }
+    },
+    "Fwml": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 39,
+      "results": {
+        "official": {
+          "errors": 25,
+          "cer": 64.1025641025641,
+          "exact": 0,
+          "out_chars": 39,
+          "sub": 25,
+          "delete": 0,
+          "insert": 0,
+          "pinyin_errors": 18,
+          "pinyin_er": 46.15384615384615
+        },
+        "current": {
+          "errors": 23,
+          "cer": 58.97435897435897,
+          "exact": 1,
+          "out_chars": 40,
+          "sub": 22,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 16,
+          "pinyin_er": 41.02564102564103
+        }
+      }
+    },
+    "Mccy": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 47,
+      "results": {
+        "official": {
+          "errors": 15,
+          "cer": 31.914893617021278,
+          "exact": 1,
+          "out_chars": 48,
+          "sub": 14,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 13,
+          "pinyin_er": 27.659574468085108
+        },
+        "current": {
+          "errors": 11,
+          "cer": 23.404255319148938,
+          "exact": 1,
+          "out_chars": 48,
+          "sub": 10,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 10,
+          "pinyin_er": 21.27659574468085
+        }
+      }
+    },
+    "Mdyf": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 40,
+      "results": {
+        "official": {
+          "errors": 13,
+          "cer": 32.5,
+          "exact": 2,
+          "out_chars": 39,
+          "sub": 12,
+          "delete": 1,
+          "insert": 0,
+          "pinyin_errors": 13,
+          "pinyin_er": 32.5
+        },
+        "current": {
+          "errors": 11,
+          "cer": 27.5,
+          "exact": 3,
+          "out_chars": 39,
+          "sub": 10,
+          "delete": 1,
+          "insert": 0,
+          "pinyin_errors": 11,
+          "pinyin_er": 27.5
+        }
+      }
+    },
+    "Mlt": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 40,
+      "results": {
+        "official": {
+          "errors": 18,
+          "cer": 45.0,
+          "exact": 1,
+          "out_chars": 41,
+          "sub": 17,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 17,
+          "pinyin_er": 42.5
+        },
+        "current": {
+          "errors": 18,
+          "cer": 45.0,
+          "exact": 1,
+          "out_chars": 41,
+          "sub": 17,
+          "delete": 0,
+          "insert": 1,
+          "pinyin_errors": 17,
+          "pinyin_er": 42.5
+        }
+      }
+    },
+    "Mpc": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 44,
+      "results": {
+        "official": {
+          "errors": 25,
+          "cer": 56.81818181818182,
+          "exact": 0,
+          "out_chars": 44,
+          "sub": 23,
+          "delete": 1,
+          "insert": 1,
+          "pinyin_errors": 20,
+          "pinyin_er": 45.45454545454545
+        },
+        "current": {
+          "errors": 27,
+          "cer": 61.36363636363637,
+          "exact": 0,
+          "out_chars": 46,
+          "sub": 23,
+          "delete": 1,
+          "insert": 3,
+          "pinyin_errors": 21,
+          "pinyin_er": 47.72727272727273
+        }
+      }
+    },
+    "Mwq": {
+      "clips": 6,
+      "speakers": 1,
+      "characters": 34,
+      "results": {
+        "official": {
+          "errors": 15,
+          "cer": 44.11764705882353,
+          "exact": 1,
+          "out_chars": 37,
+          "sub": 12,
+          "delete": 0,
+          "insert": 3,
+          "pinyin_errors": 8,
+          "pinyin_er": 23.529411764705884
+        },
+        "current": {
+          "errors": 11,
+          "cer": 32.35294117647059,
+          "exact": 1,
+          "out_chars": 37,
+          "sub": 8,
+          "delete": 0,
+          "insert": 3,
+          "pinyin_errors": 6,
+          "pinyin_er": 17.647058823529413
+        }
+      }
+    }
+  },
+  "both_exact": 9,
+  "both_same_wrong": 33,
+  "joint_error_floor": 167,
+  "geometry_effect": {
+    "a": "current",
+    "b": "geometry",
+    "changed": 26,
+    "better": 8,
+    "equal": 38,
+    "worse": 14,
+    "errors_delta": 13,
+    "pp": 3.2019704433497536,
+    "speaker_bootstrap_95_pp": [
+      -3.40632603406326,
+      10.24390243902439
+    ],
+    "speakers_better": 4,
+    "speakers_worse": 6
+  },
+  "intact_timelines": {
+    "clips": 38,
+    "speakers": 10,
+    "characters": 258,
+    "results": {
+      "official": {
+        "errors": 117,
+        "cer": 45.348837209302324,
+        "exact": 5,
+        "out_chars": 262,
+        "sub": 109,
+        "delete": 2,
+        "insert": 6,
+        "pinyin_errors": 97,
+        "pinyin_er": 37.5968992248062
+      },
+      "current": {
+        "errors": 117,
+        "cer": 45.348837209302324,
+        "exact": 5,
+        "out_chars": 263,
+        "sub": 108,
+        "delete": 2,
+        "insert": 7,
+        "pinyin_errors": 92,
+        "pinyin_er": 35.65891472868217
+      }
+    }
+  }
+}

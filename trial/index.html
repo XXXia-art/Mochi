@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f6fb">
+<title>默词 Mochi · 中文唇语识别</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="videoIcon" viewBox="0 0 24 24"><rect x="2" y="5.5" width="14" height="13" rx="3"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5m-6-1v2a3 3 0 0 0 4.3 2.7M5 10v1a7 7 0 0 0 11.4 5.4M19 10v1l-.3 2M12 18v3m-3 0h6M2 2l20 20"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5q0-2-2-2H6Q3 3 3 6v8q0 2 2 2"/></symbol>
+ <symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.2Q12 12 12 13.5m0 3h.01"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q.6 7.5 8 11 7.4-3.5 8-11V5z"/><path d="m8 11 3 3 5-5"/></symbol>
+ <symbol id="textIcon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h12M4 18h8"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<header><nav>
+<div class="brand"><span class="brandmark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18q5-2 8-5 2-2 5 0 3-2 5 0 3 3 8 5-13 15-26 0Z M5 18q7-2 13 0 6-2 13 0"/></svg></span>默词 <span>Mochi</span></div>
+<button id="help" class="transparent"><svg><use href="#helpIcon"/></svg>使用说明</button>
+</nav></header>
+<main>
+<div class="intro">
+<div><h1>中文唇语识别</h1><p>正对镜头，不用出声。先试一句 2 至 5 秒的普通话短句。</p></div>
+<button id="demo" class="demo"><svg><use href="#play"/></svg>体验示例</button>
+</div>
+<div class="workspace">
+<section class="input" aria-label="嘴部采集">
+<div class="viewer">
+  <div id="art"><svg id="lip" viewBox="0 0 380 178" fill="none" aria-hidden="true">
+  <defs><linearGradient id="light"><stop stop-color="#8371ff"/><stop offset=".26" stop-color="#b19aff"/><stop offset=".51" stop-color="#fed4f2"/><stop offset=".78" stop-color="#f399e5"/><stop offset="1" stop-color="#a987ff"/></linearGradient></defs>
+  <g id="lipLines" stroke="url(#light)" stroke-linecap="round"></g></svg></div>
+  <video id="video" muted playsinline autoplay hidden></video>
+  <canvas id="review" width="96" height="96" hidden></canvas>
+  <div class="viewhead"><span id="state"><i></i><span id="stateText">摄像头未开启</span></span>
+  <span class="muted" title="不采集音频"><svg><use href="#mic"/></svg>无音频</span></div>
+  <div id="reticle" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  <div id="guide">将面部对准镜头</div>
+  <button id="playAgain" hidden><svg><use href="#play"/></svg>重新播放</button>
+  <div id="meter" hidden><div></div></div>
+</div>
+<div id="cameraBox">
+  <div class="cameraSelect">
+    <label for="cameraSource">摄像头</label>
+    <select id="cameraSource" aria-describedby="cameraNote"><option value="">自动选择（优先内置）</option></select>
+    <button id="refreshCameras" class="transparent" type="button" title="重新获取摄像头列表">刷新</button>
+  </div>
+  <div role="status" id="cameraNote" hidden></div>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="actions">
+<button id="primary" class="primary">开启摄像头</button>
+<button id="second">导入视频</button>
+<input id="file" type="file" accept="video/*" hidden>
+</div>
+<p id="privacy"><svg><use href="#shield"/></svg><span>浏览器先裁剪画面。确认后，仅发送嘴部灰度片段到本机服务识别。</span></p>
+</section>
+<section class="output" aria-label="识别结果">
+<div class="modes"><button id="free" aria-pressed="true">自由听写</button><button id="known" aria-pressed="false">限定口令</button></div>
+<div id="freeHelp" class="tip">自由说一句话，模型会给出最多 3 个候选。</div>
+<details id="commands" hidden><summary>从 16 条口令中选一句默念，查看口令表</summary><div id="phrases"></div></details>
+<div class="outputHead"><h2><svg><use href="#textIcon"/></svg>识别结果</h2>
+<button class="transparent" id="copy" disabled><svg><use href="#copyIcon"/></svg>复制</button></div>
+<div id="empty">
+<div class="paper"><svg viewBox="0 0 96 88" fill="none" aria-hidden="true"><rect x="15" y="18" width="55" height="59" rx="12" fill="#eae7fc" transform="rotate(-14 42 47)"/><rect x="27" y="13" width="53" height="61" rx="11" fill="#faf9ff" stroke="#b7adee" stroke-width="1.6" transform="rotate(8 53 43)"/><path d="m42 31 25 3.5M40 41l25 3.5m-26 6.5 14 2" stroke="#a797f2" stroke-width="3.5" stroke-linecap="round"/><circle cx="73" cy="64" r="14" fill="#7963df"/><path d="M66 63v2m4-5v8m4-11v14m4-10v6m4-4v2" stroke="white" stroke-linecap="round" stroke-width="1.7"/></svg></div>
+<div id="spinner" hidden></div>
+<h3 id="emptyTitle">等待识别</h3>
+<p id="emptyDetail">采集口型或导入视频后，在这里查看文字。</p>
+</div>
+<div id="result" hidden>
+<textarea rows="2" id="words" maxlength="500" aria-label="可编辑的识别文字" placeholder="点击下方候选或手动修改"></textarea>
+<div id="choices"></div>
+<p id="hint" class="tip"></p>
+</div>
+<div id="foot" class="foot"><span id="info" role="status">仅做视觉识别，不使用大语言模型</span><button class="transparent" id="wipe" hidden>清空</button></div>
+</section>
+</div>
+<footer><span>默词 Mochi <span class="dot">·</span> 个人研究预览</span><span>CNVSRC2025 <span class="dot">·</span> <a target="_blank" rel="noopener noreferrer" href="/notice">许可说明</a></span></footer>
+</main>
+<dialog id="guideDialog"><div class="outputHead"><h2>怎样试用默词</h2><button class="transparent" id="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+<h3>先看一个示例</h3><p>点「体验示例」，模型将现场识别公开的普通话视频片段。示例选自之前识别正确的样本，说话人正常发音，识别仅使用嘴部画面。</p>
+<h3>再试自己的口型</h3><p>点「开启摄像头」，允许访问后再点「开始采集」。保持光线充足、画面中只有你一人，像平常说话一样动嘴。点「结束采集」回看裁剪，再点「发送并识别」。最长 7 秒。</p>
+<p>也可以导入 0.5 至 7 秒的正脸短视频。如果内嵌页面不支持相机权限，请用浏览器单独打开本页，推荐 Chrome 或 Edge。</p>
+<h3>如何选择电脑的摄像头？</h3><p>在 Windows 上使用新版 Edge 或 Chrome，允许网站访问摄像头。点击「刷新」并选择名称中含 Integrated Camera、内置摄像头或其他可用设备。若仍无画面，请检查 Windows 中的相机隐私权限并关闭可能占用相机的程序。</p><h3>Mac 连到了 iPhone？</h3><p>先点「开启摄像头」并允许访问。点「刷新」，在摄像头列表里选 FaceTime HD Camera 或 MacBook 内置摄像头。预览中切换会先断开当前设备。若只看到 iPhone，请在 Safari 浏览器的「设置 → 网站 → 摄像头」允许此站访问，并检查 Mac 的「系统设置 → 隐私与安全性 → 摄像头」中是否允许该浏览器。</p>
+<h3>如何看结果</h3><p>「自由听写」可说任意中文，容易出错，请核对后复制。「限定口令」只匹配列表中的短句，试试“打开文件”或“解释这段代码”。本页不会执行口令或自动输入。</p>
+<h3>你的画面</h3><p>不开麦克风。整脸画面在浏览器处理，你确认后才发送 96 × 96 灰度嘴部片段给本机识别服务。片段仍可能包含个人特征。应用不将片段或结果写入文件。仅用于本人非商业研究试用。</p>
+<p class="source">示例来自 Jian Zhou (2025) 的 <a href="https://doi.org/10.5281/zenodo.17424107" target="_blank" rel="noreferrer">An Audio-Visual Whisper Database in Chinese</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> 授权截取、裁剪、转灰度、去音轨并重采样。</p>
+</dialog>
+</body></html>

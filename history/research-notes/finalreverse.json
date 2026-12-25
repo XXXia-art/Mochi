@@ -1,0 +1,56 @@
+{
+  "suite": "short",
+  "counts": {
+    "closed": {
+      "clips": 159,
+      "raw_1": 1,
+      "raw_3": 7,
+      "normalized_1": 2,
+      "normalized_3": 10,
+      "pinyin_1": 2,
+      "pinyin_3": 8,
+      "ambiguous": 18,
+      "correct_single": 0,
+      "incorrect_single": 10,
+      "absent_single": 11,
+      "absent_suggested": 28,
+      "unknown": 131,
+      "candidate": 10
+    },
+    "default_outside": {
+      "unknown": 153,
+      "ambiguous": 3,
+      "candidate": 3
+    },
+    "closed_up_to_5": {
+      "clips": 48,
+      "raw_1": 1,
+      "raw_3": 7,
+      "normalized_1": 2,
+      "normalized_3": 6,
+      "pinyin_1": 2,
+      "pinyin_3": 4,
+      "unknown": 40,
+      "correct_single": 0,
+      "incorrect_single": 5,
+      "absent_single": 6,
+      "absent_suggested": 8,
+      "ambiguous": 3,
+      "candidate": 5
+    }
+  },
+  "epochs": 0,
+  "reversed_frames": true,
+  "phrase_count": 156,
+  "closed_delta": {
+    "speakers": 66,
+    "delta_pp": 0.6289308176100629,
+    "ci95_pp": [
+      0.0,
+      2.2390155961764027
+    ],
+    "lower": 0,
+    "equal": 65,
+    "higher": 1
+  }
+}

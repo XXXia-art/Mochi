@@ -1,0 +1,143 @@
+{
+  "scores": {
+    "全部短句": {
+      "official": {
+        "errors": 186,
+        "cer": 45.813,
+        "exact": 9,
+        "at_most_one": 14,
+        "clips": 60,
+        "chars": 406
+      },
+      "current": {
+        "errors": 175,
+        "cer": 43.103,
+        "exact": 11,
+        "at_most_one": 19,
+        "clips": 60,
+        "chars": 406
+      },
+      "candidate": {
+        "errors": 151,
+        "cer": 37.192,
+        "exact": 15,
+        "at_most_one": 23,
+        "clips": 60,
+        "chars": 406
+      }
+    },
+    "训练见过说话人": {
+      "official": {
+        "errors": 123,
+        "cer": 48.81,
+        "exact": 5,
+        "at_most_one": 9,
+        "clips": 36,
+        "chars": 252
+      },
+      "current": {
+        "errors": 116,
+        "cer": 46.032,
+        "exact": 7,
+        "at_most_one": 12,
+        "clips": 36,
+        "chars": 252
+      },
+      "candidate": {
+        "errors": 100,
+        "cer": 39.683,
+        "exact": 8,
+        "at_most_one": 12,
+        "clips": 36,
+        "chars": 252
+      }
+    },
+    "验证见过说话人": {
+      "official": {
+        "errors": 32,
+        "cer": 43.243,
+        "exact": 2,
+        "at_most_one": 3,
+        "clips": 12,
+        "chars": 74
+      },
+      "current": {
+        "errors": 29,
+        "cer": 39.189,
+        "exact": 2,
+        "at_most_one": 4,
+        "clips": 12,
+        "chars": 74
+      },
+      "candidate": {
+        "errors": 21,
+        "cer": 28.378,
+        "exact": 4,
+        "at_most_one": 7,
+        "clips": 12,
+        "chars": 74
+      }
+    },
+    "未见说话人": {
+      "official": {
+        "errors": 31,
+        "cer": 38.75,
+        "exact": 2,
+        "at_most_one": 2,
+        "clips": 12,
+        "chars": 80
+      },
+      "current": {
+        "errors": 30,
+        "cer": 37.5,
+        "exact": 2,
+        "at_most_one": 3,
+        "clips": 12,
+        "chars": 80
+      },
+      "candidate": {
+        "errors": 30,
+        "cer": 37.5,
+        "exact": 3,
+        "at_most_one": 4,
+        "clips": 12,
+        "chars": 80
+      }
+    },
+    "时间戳完整": {
+      "official": {
+        "errors": 117,
+        "cer": 45.349,
+        "exact": 5,
+        "at_most_one": 9,
+        "clips": 38,
+        "chars": 258
+      },
+      "current": {
+        "errors": 117,
+        "cer": 45.349,
+        "exact": 5,
+        "at_most_one": 10,
+        "clips": 38,
+        "chars": 258
+      },
+      "candidate": {
+        "errors": 104,
+        "cer": 40.31,
+        "exact": 7,
+        "at_most_one": 14,
+        "clips": 38,
+        "chars": 258
+      }
+    }
+  },
+  "improvement_vs_current": {
+    "不变": 33,
+    "改善": 18,
+    "退步": 9
+  },
+  "speaker_bootstrap_95_pp": [
+    -10.169596669049922,
+    -1.66270783847981
+  ]
+}

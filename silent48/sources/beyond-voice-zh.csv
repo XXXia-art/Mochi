@@ -1,0 +1,16 @@
+task,label_id,text
+emotion,1,按你说的做
+emotion,2,稍等一下
+emotion,3,好的
+emotion,4,谢谢
+emotion,5,再说一遍
+command,1,我想吃饭
+command,2,我想喝水
+command,3,我想翻个身
+command,4,我有点冷
+command,5,播放我喜欢的歌
+command,6,调高音量
+command,7,调低音量
+command,8,播放下一首
+command,9,暂停播放
+command,A,我想上厕所

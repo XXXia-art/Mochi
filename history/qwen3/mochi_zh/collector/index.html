@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>默词 Mochi · 无声样本采集</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="bar wrap"><b><svg aria-hidden="true" width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#6747df"/><path d="M7 17v3m5-8v13m6-17v20m6-16v12m5-8v4" stroke="white" stroke-width="2.8" stroke-linecap="round"/></svg> 默词 Mochi</b><span>离线处理 · 不使用麦克风</span></div></header>
+<main class="wrap">
+<h1>采集自己的无声口型</h1>
+<p>自然地动嘴，不发出声音。这里仅采集样本，识别和评分在本机实验台完成。</p>
+<div class="grid">
+<section class="camera">
+<div class="stage">
+<video autoplay muted playsinline hidden></video>
+<div id="idle"><svg aria-hidden="true" viewBox="0 0 300 118" id="contour"></svg><p>正对光线，让嘴唇清晰可见</p></div>
+<div class="pill" id="state">摄像头未开启</div>
+<div class="meter"><i id="elapsed"></i></div>
+</div>
+<div class="row"><button id="on">开启摄像头</button><button id="rec" class="primary" disabled>开始采集</button></div>
+<div class="note" id="message" role="status">只录自己。录制中按空格结束，按 Esc 取消。</div>
+</section>
+<section class="task">
+<div class="line"><div><span id="role">独立测试</span></div><span id="n">第 1 / 26 句</span></div>
+<h2 id="text"></h2>
+<p id="tip">先看清原句，再开始采集。每句最多 7 秒。</p>
+<div id="review" hidden>
+<canvas width="96" height="96" id="crop" aria-label="嘴部灰度片段回放"></canvas>
+<div><strong id="duration"></strong><p>核对原句和回放，确认后加入样本。</p></div>
+</div>
+<div id="actions" class="row" hidden><button id="again">重录本句</button><button id="ok" class="primary">确认并继续</button></div>
+<div class="next" id="next"></div>
+</section>
+</div>
+<section class="library">
+<div class="line"><h3>本次样本 <span id="total"></span></h3><div id="stats">学习 0　验证 0　测试 0</div></div>
+<div id="bars" aria-label="录入进度"></div>
+<p>前 8 句可做快速试验，完成 26 句可做完整自测。建议在同一设备上录完。刷新或关闭页面将丢失未导出的内容。</p>
+<div class="line bottom"><div class="row"><button id="undo" disabled>撤回上一句</button><button id="clear" disabled>清空</button></div><button class="primary" id="download" disabled>导出样本包</button></div>
+</section>
+<details><summary>导出的样本包包含什么</summary>
+<p>本页停止录制时将口型对齐到每秒 25 帧。ZIP 文件里包含 96 × 96 灰度嘴部画面、采样帧数、练习原句及学习、验证或测试分组。没有音轨，也不会写入摄像头名称或账号信息。</p>
+<p>嘴部附近可能有鼻尖、牙齿或下巴等细节。这些画面仍可识别个人，导出文件未加密。请仅在本机妥善保存。页面不会自动上传或发送样本，清空也不会删除已下载的文件。</p>
+<p>在实验包所在的文件夹运行 <code>python start.py --samples mochi-silent.zip</code>。首次需要联网安装模型。采样页不含听写模型。</p>
+</details>
+<details><summary>本地组件与许可</summary><pre>MediaPipe Tasks Vision、Face Landmarker 与 fflate
+<!--LICENSE--></pre></details>
+</main>
+<!--BINARY-->
+<script>/*JS*/</script>
+</body></html>

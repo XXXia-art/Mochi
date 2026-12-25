@@ -1,0 +1,17 @@
+To: yuanchao.li@ed.ac.uk
+Subject: Access to the silent Mandarin lip video subset of Beyond Voice
+
+Dear Yuanchao Li,
+
+I am prototyping an on-device Mandarin text input method for quiet places. My immediate research question is how well a visual speech recognizer trained on voiced speech transfers to silently mouthed Mandarin. I found the Beyond Voice baseline repository and saw that the corpus has a separate license.
+
+Is there an application route for the Mandarin Silent subset (P01–P05), including both commands and emotional utterances? A small pilot sample of consented mouth-only clips and the matching rows from labels.csv would be valuable. I only need the transcript, pseudonymous speaker and session identifiers, phonation, and frame rate. I do not need audio, EMG, full faces or participant identities.
+
+Could you let me know who is eligible and what terms apply to local evaluation, fine-tuning, storage, deletion and sharing derived results? If data cannot leave your site, would a hosted evaluation be possible? I would also appreciate guidance on any separate licensing needed for a future product. I would not redistribute recordings or trained weights without explicit permission.
+
+Thank you for your time.
+
+Best regards,
+[Name]
+[Actual role or affiliation, if applicable]
+[Contact]

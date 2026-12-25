@@ -1,0 +1,9 @@
+/.venv/
+/work/
+/official/
+/deps/
+/corpus/inputs/
+/corpus/.zip_index/
+*.log
+__pycache__/
+.ruff_cache/

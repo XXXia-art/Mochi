@@ -1,0 +1,168 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>普通话无声口型数据核查 · 默词</title><style>
+:root{--ink:#172023;--muted:#58696d;--accent:#006357;--paper:#fff;--faint:#e0e8e6;--wash:#f3f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.8 -apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif;overflow-wrap:anywhere}
+main,header,nav,footer{width:min(960px,94%);margin:auto}
+header{padding:44px 22px 8px}
+h1,h2,h3{font-weight:680;line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(27px,5vw,44px);margin:10px 0 19px}h2{margin:0 0 15px;font-size:24px}
+h3{font-size:19px;margin:30px 0 8px}p{margin:10px 0 14px}li{padding:4px 0}ul,ol{padding:0 0 0 1.5em}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+header p{font-size:16px;color:var(--muted);max-width:55em}header strong{color:var(--ink)}
+.kicker{font-size:13px;letter-spacing:.1em;font-weight:680;color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;background:#073f39;border-radius:16px;color:white;margin:21px 0 16px;padding:22px 0;gap:0}
+.stats>div{padding:0 1.3em}.stats>div+div{border-left:1px solid #ffffff40}
+.stats b{display:block;font:580 34px/1.1 system-ui;color:#bcf5db;margin-bottom:9px}
+.stats span{font-size:14px;line-height:1.5;display:block}
+nav{display:flex;padding:8px 22px 22px;gap:6px 24px;flex-wrap:wrap;align-items:center}
+nav a{font-size:14px;font-weight:600}section{background:#fff;padding:32px 36px;border:1px solid var(--faint);border-radius:16px;margin:0 0 18px}
+section p:last-child{margin-bottom:0}.table{border:1px solid var(--faint);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}th,td{vertical-align:top;text-align:left;padding:14px 16px}
+th{background:#e9f3f0;color:#19463f;font-weight:650}th:first-child{width:21%}td{border-top:1px solid var(--faint)}
+tr:nth-child(even) td{background:#fafbfb}.row{display:grid;grid-template-columns:5em 1fr;gap:.5em;padding:10px 0;border-bottom:1px solid var(--faint)}
+.row b{color:var(--muted);font-weight:530}
+.download{display:inline-block;background:#006357;color:#fff;font-size:14px;padding:8px 16px;border-radius:9px;text-decoration:none;font-weight:620;margin-top:18px}
+a:hover{color:#1646a3}.download:hover{background:#064d41;color:white}summary{cursor:pointer;font-weight:610;line-height:1.7;padding:12px 17px;color:var(--accent)}
+details{border:1px solid var(--faint);border-radius:10px;margin-top:10px}details .body{padding:0 18px 18px}.draft{white-space:pre-wrap;font-size:15px;line-height:1.7}
+footer{padding:12px 20px 50px;color:var(--muted);font-size:14px}
+@media(max-width:695px){body{font-size:15px}header{padding:26px 7px 6px}section{padding:20px 16px}h2{font-size:21px}
+nav{padding:5px 8px 18px;gap:7px 16px}.stats{padding:15px 0}.stats>div{padding:0 11px}.stats b{font-size:28px}.stats span{font-size:12px}
+table,tbody,tr,td{display:block}thead{display:none}td{padding:5px 13px 8px;border:0}td:first-child{padding-top:13px;font-weight:640}
+tr+tr{border-top:1px solid var(--faint)}td:last-child{padding-bottom:13px}
+#get td:nth-child(2):before{content:"采集范围　";color:var(--muted)}#get td:nth-child(3):before{content:"获取状态　";color:var(--muted)}#get td:nth-child(4):before{content:"优先用途　";color:var(--muted)}}
+@media print{body{background:white;font-size:10pt}nav,.download,footer{display:none}section{padding:12px 0;border:0}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}header{padding:0}main,header{width:100%}.stats{background:none;color:#123}.stats b{color:#075045}table{font-size:9pt}th,td{padding:6px}.table{overflow:visible}a{text-decoration:none}details:not([open]){display:none}}
+</style></head>
+<body><header id="top"><div class="kicker">默词 MOCHI　/　数据核查　·　2026.12.25</div><h1>普通话无声口型数据核查</h1>
+<div class="stats"><div><b>2</b><span>项研究符合拍摄条件</span></div><div><b>59</b><span>条公开文本标签</span></div><div><b>0</b><span>段已获训练许可的原片</span></div></div><p>目标是让人在图书馆用普通前置摄像头默念中文。我们先查拍摄时是否只动嘴、不发声也不耳语，再查是否有逐句中文标注和明确的训练许可。</p>
+<p>目前没有足够证据给出真实无声中文的识别率。两组标签中没有一句与默词现有的 16 条指令完全一致。</p></header>
+<nav><a href="#get">优先申请</a><a href="#contact">邮件草稿</a><a href="#labels">原始标签</a><a href="#other">其他语料</a><a href="#evaluate">验证方法</a><a href="#files">核查范围</a></nav>
+<main><section id="get"><h2>优先申请哪一份</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>已确认的采集范围</th>
+<th>获取状态</th>
+<th>最适合回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://pi.cs.tsinghua.edu.cn/lab/papers/Lip_Interact_final.pdf#page=6">清华 Lip-Interact</a></td>
+<td>22 人，44 条口令，按方案约 24,200 次无声试次</td>
+<td>论文、演示和口令表可查，未找到公开训练包或训练授权</td>
+<td>换一个人对着前置摄像头做口型，短口令还能否认对</td>
+</tr>
+<tr>
+<td><a href="https://github.com/yc-li20/Beyond-Voice-EMG-Speech">Beyond Voice</a></td>
+<td>5 名普通话参与者，15 种原句，按标注设计约 375 条中文无声片段</td>
+<td>有处理代码、标签规则。语料另行授权，未找到原视频公开入口</td>
+<td>同一个人说同一句话，发声、耳语和纯口型的识别差距有多大</td>
+</tr>
+</tbody>
+</table></div>
+<h3>清华 Lip-Interact</h3>
+<p><a href="https://pi.cs.tsinghua.edu.cn/lab/papers/Lip_Interact_final.pdf#page=3">论文第 3 页</a>明确把无声输入定义为仅做口型，不发声，并要求口型稍加夸张，让每个音节更清楚。<a href="https://pi.cs.tsinghua.edu.cn/lab/papers/Lip_Interact_final.pdf#page=4">第 4 页图 4</a>给出全部 44 条指令。实验使用标准汉语，前置摄像头为 720p、每秒 30 帧。论文的嘴部裁剪尺寸为高 100、宽 80 像素。</p>
+<p><a href="https://pi.cs.tsinghua.edu.cn/lab/papers/Lip_Interact_final.pdf#page=6">第 6 页 Study 1</a>说明每条指令做 28 次，先正常发声 3 次，再无声做口型 25 次。按方案计算，22 × 44 × 25 = 24,200。文中还报告了 48,335 个样本，该数字包含水平镜像扩增，不宜当作独立原片数。实际保留下来的无声原片数量有待作者确认。</p>
+<p><strong>建议先联系<a href="https://pi.cs.tsinghua.edu.cn/contact/">清华普适计算研究组</a>的<a href="https://pi.cs.tsinghua.edu.cn/people/">喻纯老师</a></strong>，公开邮箱为 chunyu@tsinghua.edu.cn。优先索取经同意可共享的嘴部片段、文字、匿名参与者编号、发声条件和原片编号。若无法传出原片，可以询问能否提交模型在作者端评测。<a href="https://pi.cs.tsinghua.edu.cn/?s=silent+speech">实验室条目</a>提供论文与演示，没有把演示当成训练材料。</p>
+<h3>Beyond Voice</h3>
+<p><a href="https://github.com/yc-li20/Beyond-Voice-EMG-Speech/blob/e1ec8e8190b9629648a90bd4bb9c12d360f086e7/README.md">项目说明</a>列出 5 位普通话和 5 位英语说话人，以及正常发声、耳语、无声三种模式。代码使用 MIT 许可，作者明确表示语料另有许可。<a href="https://github.com/yc-li20/Beyond-Voice-EMG-Speech/blob/e1ec8e8190b9629648a90bd4bb9c12d360f086e7/common.py">标签定义</a>和<a href="https://github.com/yc-li20/Beyond-Voice-EMG-Speech/blob/e1ec8e8190b9629648a90bd4bb9c12d360f086e7/make_labels.py">标注生成脚本</a>能用于核对标签，无法据此确认每一个视频都存在并可用。</p>
+<ul>
+<li>情感表达任务有 5 条不同原句。按 5 人 × 9 场 × 5 句计算，预计有 225 条无声片段。</li>
+<li>指令任务有 10 条不同原句。按 5 人 × 3 场 × 10 句计算，预计有 150 条无声片段。</li>
+<li>只选 P01 至 P05、语言 ZH、模式 Silent，并核对编码第二位为 3。第三位是任务内的句子编号，不能用随机录制顺序推断文本。作者的<a href="https://github.com/yc-li20/Beyond-Voice-EMG-Speech/blob/e1ec8e8190b9629648a90bd4bb9c12d360f086e7/crop_mouth.py">嘴部裁剪脚本</a>输出 96 × 96 灰度视频。</li>
+</ul>
+<p>可联系<a href="https://yc-li20.github.io/">项目维护者 Yuanchao Li</a>，公开邮箱为 yuanchao.li@ed.ac.uk。优先请求已裁剪的普通话无声片段和 labels.csv 对应行。若能进一步取得同人的正常发声与耳语对照组，应当单独标注、分别报告结果。</p>
+</section><section id="contact"><h2>给作者的申请邮件</h2><p>以下为草稿，没有发送。请按真实身份补上署名和联系方式，并根据实际用途调整内容。</p><details><summary>给清华喻纯老师的中文申请</summary><div class="body"><p class="draft" lang="zh-CN">收件人　chunyu@tsinghua.edu.cn
+主题　咨询 Lip-Interact 普通话无声口型数据的研究使用条件
+
+喻老师您好，
+
+我在做一个用普通前置摄像头识别普通话无声口型的本地输入实验，希望用户在图书馆等安静场所可以不发声地输入中文。我读了您团队的 Lip-Interact 论文，想请教 Study 1 中无声指令的样本是否还有合规的研究申请渠道。
+
+我希望先在小样本上验证从发声视频训练的模型能否迁移到真正无声的口型。若受试者授权和现行规则允许，能否先申请少量已裁剪的嘴部片段，并附指令文字、匿名参与者编号、重复序号、帧率，以及区分无声试次和镜像扩增的标记？无需整脸、音轨或身份资料。若原始视频无法共享，允许在贵方环境内提交模型进行评测也很有帮助。
+
+如有申请要求，烦请告知对申请人身份、数据保管与删除、模型微调以及结果发布的规定。若未来考虑商业应用，也希望了解是否有单独的授权途径。未获许可前不会将数据或衍生权重用于产品或再分发。
+
+感谢您的时间！
+
+[姓名]
+[实际身份或所属机构，如适用]
+[联系方式]
+</p><a class="download" download="request-Lip-Interact.txt" href="data:text/plain;base64,5pS25Lu25Lq644CAY2h1bnl1QHRzaW5naHVhLmVkdS5jbgrkuLvpopjjgIDlkqjor6IgTGlwLUludGVyYWN0IOaZrumAmuivneaXoOWjsOWPo+Wei+aVsOaNrueahOeglOeptuS9v+eUqOadoeS7tgoK5Za76ICB5biI5oKo5aW977yMCgrmiJHlnKjlgZrkuIDkuKrnlKjmma7pgJrliY3nva7mkYTlg4/lpLTor4bliKvmma7pgJror53ml6Dlo7Dlj6PlnovnmoTmnKzlnLDovpPlhaXlrp7pqozvvIzluIzmnJvnlKjmiLflnKjlm77kuabppobnrYnlronpnZnlnLrmiYDlj6/ku6XkuI3lj5Hlo7DlnLDovpPlhaXkuK3mlofjgILmiJHor7vkuobmgqjlm6LpmJ/nmoQgTGlwLUludGVyYWN0IOiuuuaWh++8jOaDs+ivt+aVmSBTdHVkeSAxIOS4reaXoOWjsOaMh+S7pOeahOagt+acrOaYr+WQpui/mOacieWQiOinhOeahOeglOeptueUs+ivt+a4oOmBk+OAggoK5oiR5biM5pyb5YWI5Zyo5bCP5qC35pys5LiK6aqM6K+B5LuO5Y+R5aOw6KeG6aKR6K6t57uD55qE5qih5Z6L6IO95ZCm6L+B56e75Yiw55yf5q2j5peg5aOw55qE5Y+j5Z6L44CC6Iul5Y+X6K+V6ICF5o6I5p2D5ZKM546w6KGM6KeE5YiZ5YWB6K6477yM6IO95ZCm5YWI55Sz6K+35bCR6YeP5bey6KOB5Ymq55qE5Zi06YOo54mH5q6177yM5bm26ZmE5oyH5Luk5paH5a2X44CB5Yy/5ZCN5Y+C5LiO6ICF57yW5Y+344CB6YeN5aSN5bqP5Y+344CB5bin546H77yM5Lul5Y+K5Yy65YiG5peg5aOw6K+V5qyh5ZKM6ZWc5YOP5omp5aKe55qE5qCH6K6w77yf5peg6ZyA5pW06IS444CB6Z+z6L2o5oiW6Lqr5Lu96LWE5paZ44CC6Iul5Y6f5aeL6KeG6aKR5peg5rOV5YWx5Lqr77yM5YWB6K645Zyo6LS15pa5546v5aKD5YaF5o+Q5Lqk5qih5Z6L6L+b6KGM6K+E5rWL5Lmf5b6I5pyJ5biu5Yqp44CCCgrlpoLmnInnlLPor7fopoHmsYLvvIzng6bor7flkYrnn6Xlr7nnlLPor7fkurrouqvku73jgIHmlbDmja7kv53nrqHkuI7liKDpmaTjgIHmqKHlnovlvq7osIPku6Xlj4rnu5Pmnpzlj5HluIPnmoTop4TlrprjgILoi6XmnKrmnaXogIPomZHllYbkuJrlupTnlKjvvIzkuZ/luIzmnJvkuobop6PmmK/lkKbmnInljZXni6znmoTmjojmnYPpgJTlvoTjgILmnKrojrforrjlj6/liY3kuI3kvJrlsIbmlbDmja7miJbooY3nlJ/mnYPph43nlKjkuo7kuqflk4HmiJblho3liIblj5HjgIIKCuaEn+iwouaCqOeahOaXtumXtO+8gQoKW+Wnk+WQjV0KW+WunumZhei6q+S7veaIluaJgOWxnuacuuaehO+8jOWmgumAgueUqF0KW+iBlOezu+aWueW8j10K">保存邮件草稿 ↓</a></div></details><details><summary>给 Yuanchao Li 的英文申请</summary><div class="body"><p class="draft" lang="en">To: yuanchao.li@ed.ac.uk
+Subject: Access to the silent Mandarin lip video subset of Beyond Voice
+
+Dear Yuanchao Li,
+
+I am prototyping an on-device Mandarin text input method for quiet places. My immediate research question is how well a visual speech recognizer trained on voiced speech transfers to silently mouthed Mandarin. I found the Beyond Voice baseline repository and saw that the corpus has a separate license.
+
+Is there an application route for the Mandarin Silent subset (P01–P05), including both commands and emotional utterances? A small pilot sample of consented mouth-only clips and the matching rows from labels.csv would be valuable. I only need the transcript, pseudonymous speaker and session identifiers, phonation, and frame rate. I do not need audio, EMG, full faces or participant identities.
+
+Could you let me know who is eligible and what terms apply to local evaluation, fine-tuning, storage, deletion and sharing derived results? If data cannot leave your site, would a hosted evaluation be possible? I would also appreciate guidance on any separate licensing needed for a future product. I would not redistribute recordings or trained weights without explicit permission.
+
+Thank you for your time.
+
+Best regards,
+[Name]
+[Actual role or affiliation, if applicable]
+[Contact]
+</p><a class="download" download="request-Beyond-Voice.txt" href="data:text/plain;base64,VG86IHl1YW5jaGFvLmxpQGVkLmFjLnVrClN1YmplY3Q6IEFjY2VzcyB0byB0aGUgc2lsZW50IE1hbmRhcmluIGxpcCB2aWRlbyBzdWJzZXQgb2YgQmV5b25kIFZvaWNlCgpEZWFyIFl1YW5jaGFvIExpLAoKSSBhbSBwcm90b3R5cGluZyBhbiBvbi1kZXZpY2UgTWFuZGFyaW4gdGV4dCBpbnB1dCBtZXRob2QgZm9yIHF1aWV0IHBsYWNlcy4gTXkgaW1tZWRpYXRlIHJlc2VhcmNoIHF1ZXN0aW9uIGlzIGhvdyB3ZWxsIGEgdmlzdWFsIHNwZWVjaCByZWNvZ25pemVyIHRyYWluZWQgb24gdm9pY2VkIHNwZWVjaCB0cmFuc2ZlcnMgdG8gc2lsZW50bHkgbW91dGhlZCBNYW5kYXJpbi4gSSBmb3VuZCB0aGUgQmV5b25kIFZvaWNlIGJhc2VsaW5lIHJlcG9zaXRvcnkgYW5kIHNhdyB0aGF0IHRoZSBjb3JwdXMgaGFzIGEgc2VwYXJhdGUgbGljZW5zZS4KCklzIHRoZXJlIGFuIGFwcGxpY2F0aW9uIHJvdXRlIGZvciB0aGUgTWFuZGFyaW4gU2lsZW50IHN1YnNldCAoUDAx4oCTUDA1KSwgaW5jbHVkaW5nIGJvdGggY29tbWFuZHMgYW5kIGVtb3Rpb25hbCB1dHRlcmFuY2VzPyBBIHNtYWxsIHBpbG90IHNhbXBsZSBvZiBjb25zZW50ZWQgbW91dGgtb25seSBjbGlwcyBhbmQgdGhlIG1hdGNoaW5nIHJvd3MgZnJvbSBsYWJlbHMuY3N2IHdvdWxkIGJlIHZhbHVhYmxlLiBJIG9ubHkgbmVlZCB0aGUgdHJhbnNjcmlwdCwgcHNldWRvbnltb3VzIHNwZWFrZXIgYW5kIHNlc3Npb24gaWRlbnRpZmllcnMsIHBob25hdGlvbiwgYW5kIGZyYW1lIHJhdGUuIEkgZG8gbm90IG5lZWQgYXVkaW8sIEVNRywgZnVsbCBmYWNlcyBvciBwYXJ0aWNpcGFudCBpZGVudGl0aWVzLgoKQ291bGQgeW91IGxldCBtZSBrbm93IHdobyBpcyBlbGlnaWJsZSBhbmQgd2hhdCB0ZXJtcyBhcHBseSB0byBsb2NhbCBldmFsdWF0aW9uLCBmaW5lLXR1bmluZywgc3RvcmFnZSwgZGVsZXRpb24gYW5kIHNoYXJpbmcgZGVyaXZlZCByZXN1bHRzPyBJZiBkYXRhIGNhbm5vdCBsZWF2ZSB5b3VyIHNpdGUsIHdvdWxkIGEgaG9zdGVkIGV2YWx1YXRpb24gYmUgcG9zc2libGU/IEkgd291bGQgYWxzbyBhcHByZWNpYXRlIGd1aWRhbmNlIG9uIGFueSBzZXBhcmF0ZSBsaWNlbnNpbmcgbmVlZGVkIGZvciBhIGZ1dHVyZSBwcm9kdWN0LiBJIHdvdWxkIG5vdCByZWRpc3RyaWJ1dGUgcmVjb3JkaW5ncyBvciB0cmFpbmVkIHdlaWdodHMgd2l0aG91dCBleHBsaWNpdCBwZXJtaXNzaW9uLgoKVGhhbmsgeW91IGZvciB5b3VyIHRpbWUuCgpCZXN0IHJlZ2FyZHMsCltOYW1lXQpbQWN0dWFsIHJvbGUgb3IgYWZmaWxpYXRpb24sIGlmIGFwcGxpY2FibGVdCltDb250YWN0XQo=">保存邮件草稿 ↓</a></div></details></section><section id="labels"><h2>59 个原始标签</h2><p>下列内容仅为文字。每条的出处、任务类别和原图行号或标签编号都在 CSV 里。</p><h3>Lip-Interact</h3><div class="row"><b>系统</b><div>返回、桌面、截屏、WiFi、静音、手电筒、通知栏、最近应用、蓝牙、锁屏</div></div><div class="row"><b>主屏幕</b><div>打开微信、打开浏览器、打开相机、打开支付宝、打开音乐、打开淘宝、打开邮箱、打开微博、打开闹钟、打开记事本</div></div><div class="row"><b>微信</b><div>朋友圈、搜索、添加、发状态、扫码、点赞、更换头像、二维码、发送</div></div><div class="row"><b>记事本</b><div>复制、剪切、粘贴、撤销、重做、加粗、高亮、向左、向右</div></div><div class="row"><b>弹窗</b><div>删除、查看、接听、挂断、是、否</div></div><h3>Beyond Voice</h3><div class="row"><b>情感表达</b><div>按你说的做、稍等一下、好的、谢谢、再说一遍</div></div><div class="row"><b>指令</b><div>我想吃饭、我想喝水、我想翻个身、我有点冷、播放我喜欢的歌、调高音量、调低音量、播放下一首、暂停播放、我想上厕所</div></div><a class="download" download="public-prompts-59.csv" href="data:text/csv;base64,77u/c291cmNlLGdyb3VwLHNvdXJjZV9wb3NpdGlvbl9vcl9sYWJlbCx0ZXh0LGV2aWRlbmNlLG1lZGlhX2luY2x1ZGVkLG5vdGVzDQpMaXAtSW50ZXJhY3QsUywxLOi/lOWbnixodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFMsMizmoYzpnaIsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxTLDMs5oiq5bGPLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsUyw0LFdpRmksaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUTjgILor7vpn7PlvoXnoa7orqQNCkxpcC1JbnRlcmFjdCxTLDUs6Z2Z6Z+zLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsUyw2LOaJi+eUteetkixodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFMsNyzpgJrnn6XmoI8saHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxTLDgs5pyA6L+R5bqU55SoLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsUyw5LOiTneeJmSxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFMsMTAs6ZSB5bGPLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsSCwxLOaJk+W8gOW+ruS/oSxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LEgsMizmiZPlvIDmtY/op4jlmagsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxILDMs5omT5byA55u45py6LGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsSCw0LOaJk+W8gOaUr+S7mOWunSxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LEgsNSzmiZPlvIDpn7PkuZAsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxILDYs5omT5byA5reY5a6dLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsSCw3LOaJk+W8gOmCrueusSxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LEgsOCzmiZPlvIDlvq7ljZosaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxILDks5omT5byA6Ze56ZKfLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsSCwxMCzmiZPlvIDorrDkuovmnKwsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxXLDEs5pyL5Y+L5ZyILGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsVywyLOaQnOe0oixodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFcsMyzmt7vliqAsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxXLDQs5Y+R54q25oCBLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsVyw1LOaJq+eggSxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFcsNizngrnotZ4saHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxXLDcs5pu05o2i5aS05YOPLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsVyw4LOS6jOe7tOeggSxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFcsOSzlj5HpgIEsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxOLDEs5aSN5Yi2LGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsTiwyLOWJquWIhyxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LE4sMyznspjotLQsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxOLDQs5pKk6ZSALGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsTiw1LOmHjeWBmixodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LE4sNizliqDnspcsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxOLDcs6auY5LquLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsTiw4LOWQkeW3pixodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LE4sOSzlkJHlj7MsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxQLDEs5Yig6ZmkLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsUCwyLOafpeeciyxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFAsMyzmjqXlkKwsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkxpcC1JbnRlcmFjdCxQLDQs5oyC5patLGh0dHBzOi8vcGkuY3MudHNpbmdodWEuZWR1LmNuL2xhYi9wYXBlcnMvTGlwX0ludGVyYWN0X2ZpbmFsLnBkZiNwYWdlPTQsbm8s5oyJ5Zu+NOiHquS4iuiAjOS4i+eahOihjOWPt++8jOmdnuinhumikUlEDQpMaXAtSW50ZXJhY3QsUCw1LOaYryxodHRwczovL3BpLmNzLnRzaW5naHVhLmVkdS5jbi9sYWIvcGFwZXJzL0xpcF9JbnRlcmFjdF9maW5hbC5wZGYjcGFnZT00LG5vLOaMieWbvjToh6rkuIrogIzkuIvnmoTooYzlj7fvvIzpnZ7op4bpopFJRA0KTGlwLUludGVyYWN0LFAsNizlkKYsaHR0cHM6Ly9waS5jcy50c2luZ2h1YS5lZHUuY24vbGFiL3BhcGVycy9MaXBfSW50ZXJhY3RfZmluYWwucGRmI3BhZ2U9NCxubyzmjInlm7406Ieq5LiK6ICM5LiL55qE6KGM5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxlbW90aW9uLDEs5oyJ5L2g6K+055qE5YGaLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxlbW90aW9uLDIs56iN562J5LiA5LiLLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxlbW90aW9uLDMs5aW955qELGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxlbW90aW9uLDQs6LCi6LCiLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxlbW90aW9uLDUs5YaN6K+05LiA6YGNLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDEs5oiR5oOz5ZCD6aWtLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDIs5oiR5oOz5Zad5rC0LGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDMs5oiR5oOz57+75Liq6LqrLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDQs5oiR5pyJ54K55Ya3LGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDUs5pKt5pS+5oiR5Zac5qyi55qE5q2MLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDYs6LCD6auY6Z+z6YePLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDcs6LCD5L2O6Z+z6YePLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDgs5pKt5pS+5LiL5LiA6aaWLGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLDks5pqC5YGc5pKt5pS+LGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCkJleW9uZCBWb2ljZSxjb21tYW5kLEEs5oiR5oOz5LiK5Y6V5omALGh0dHBzOi8vZ2l0aHViLmNvbS95Yy1saTIwL0JleW9uZC1Wb2ljZS1FTUctU3BlZWNoL2Jsb2IvZTFlYzhlODE5MGI5NjI5NjQ4YTkwYmQ0YmI5YzEyZDM2MGYwODZlNy9jb21tb24ucHksbm8s5Lu75Yqh5YaF5Y+l5a2Q57yW5Y+377yM6Z2e6KeG6aKRSUQNCg==">保存 59 条标签 ↓</a></section><section id="other"><h2>其他线索与排除理由</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>证据与判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://news.cornell.edu/stories/2022/02/smart-necklace-recognizes-english-mandarin-commands">SpeeChin</a></td>
+<td>有 10 名普通话参与者、44 个中文词或短语。项链上的红外相机从下方拍摄下巴和颈部，和正面摄像头的画面差异很大。</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1080/10447318.2025.2537784">ToneLipNet 相关研究</a></td>
+<td>研究中文无声输入与声调辅助，场景是虚拟现实。本次未确认能取得适合前置摄像头的带标注视频。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BryceYuuu/LipCN">LipCN</a></td>
+<td>个人口型实验，仓库中未找到可复用且获授权的个人录制视频。</td>
+</tr>
+<tr>
+<td><a href="https://mccs-2023.github.io/">MCCSD</a></td>
+<td>普通话手势辅助语音库，项目页提到音频标注，仅限高校和科研机构按协议申请。未核实存在单独无声组。</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/datasets/MML-Group/AVE-Speech">AVE-Speech</a> · <a href="https://doi.org/10.1109/THMS.2025.3585165">论文</a></td>
+<td>采集同步声音、画面和肌电信号。朗读及静止对照不能直接当成默念，未核实独立标注的无声口型试次。</td>
+</tr>
+<tr>
+<td><a href="https://zutm.github.io/AISHELL6-Whisper/">AISHELL6-Whisper</a></td>
+<td>正常讲话和耳语各 30 小时。耳语仍然有声音。</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/17424107">安徽大学中文视听耳语库</a></td>
+<td>核对了语料说明及一位参与者的压缩包目录。正常发声和耳语各 203 个视频，未见单独无声组。</td>
+</tr>
+<tr>
+<td>数据堂 <a href="https://modelscope.cn/datasets/DatatangBeijing/202People-Multi-angleLipMultimodalVideoData">202 人多角度普通话视频</a> · <a href="https://modelscope.cn/datasets/DatatangBeijing/155Hours-LipSyncMultimodalVideoData">155 小时唇形同步库</a></td>
+<td>前者为 13 个角度同步采集的音视频，后者录制语音及匹配视频。两份说明均未明确有无声默念分组，且正文标注为商用数据。</td>
+</tr>
+<tr>
+<td><a href="https://www.vipazoo.cn/CMLR.html">CMLR</a> · <a href="https://huggingface.co/datasets/BAAI/Chinese-LiPS">Chinese-LiPS</a></td>
+<td>主要来自新闻播报和演讲。可在各自使用条款允许时作发声视频对照，移除音轨不会改变录制时的动作。</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="evaluate"><h2>取得数据后如何验证</h2>
+<ol>
+<li><strong>先看参与者同意和授权范围。</strong> 明确本地评估、微调、权重分享、保存期限和商业应用是否分别允许。嘴部裁剪仍可能识别个人。以上邮箱都是公开联络渠道，无法保证原始数据仍可提供。</li>
+<li><strong>先核对视频，再核对分组。</strong> 请作者区分正常发声、耳语、真无声、静止与镜像。每人抽查开头、中段、末尾的片段，检查裁剪、帧率、口型起止和文本。镜像和同一原片不能分到不同组。</li>
+<li><strong>短口令和自由听写分开评估。</strong> 固定口令按人隔离，报告命中、错误候选、歧义和拒识。自由输入再隔离原句，报告字错误率及整句全对率。15 或 44 个固定文本不足以评价开放中文听写。</li>
+<li><strong>在真实使用条件复测。</strong> 优先加入自然幅度、不发声的普通话样本，另测否定句。若“先别跑测试”被建议为“跑测试”，应单独统计。不要让识别结果直接执行命令。</li>
+</ol>
+</section><section id="files"><h2>本次整理的内容</h2>
+<ul>
+<li>59 条有出处的标签包含清华论文图 4 的 44 个口令和 Beyond Voice 的 15 个文本。图中的 WiFi 保留原拼写，读音需要作者确认。标签没有关联到任何未获授权的视频。</li>
+<li>配套工具提供申请邮件草稿、标签筛选器和一套独立设计的 48 句自采方案。自采句子尚未录制。页面不请求麦克风，以本人逐条确认为准。</li>
+<li>核查范围包括论文、作者项目页、GitHub、Hugging Face、魔搭社区、Zenodo、DataCite、Edinburgh DataShare 等可访问来源。部分检索接口限流，结论仅覆盖本次可查资料。没有对外发送申请，没有使用研究演示或网页中的人物视频训练模型。</li>
+</ul>
+</section></main><footer><a href="#top">回到开头 ↑</a>　·　离线可读，访问论文与项目链接时需要联网。</footer></body></html>

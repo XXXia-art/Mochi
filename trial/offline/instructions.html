@@ -1,0 +1,16 @@
+<section class="output">
+<h2>试试你的唇语</h2>
+<div class="step"><b>1</b><div><strong>录一小段</strong><p>点「开启摄像头」，再点「开始采集」。正对镜头，保持光线充足，无声地做出一句 2 至 5 秒的口型。</p></div></div>
+<div class="step"><b>2</b><div><strong>确认裁剪范围</strong><p>点「结束采集」查看回放。只保留 96 × 96 像素的嘴部灰度片段。也可直接导入 0.5 至 7 秒的正脸视频。</p></div></div>
+<div class="step"><b>3</b><div><strong>导出到电脑</strong><p>点「保存嘴部片段」，导出 mochi-mouth.zip。使用项目内 trial/read_clip.py 在本地识别，操作见 trial/README.md。</p></div></div>
+<p class="stamp" id="resultnote" hidden>已请求下载。请在下载目录查看 mochi-mouth.zip。</p>
+<div class="foot"><span id="info" role="status"></span><button class="transparent" id="wipe" hidden>清空</button></div>
+</section></div>
+<footer><span>默词 Mochi · 个人研究试用</span><span>摄像头或本地视频 · 仅保留嘴部区域</span></footer>
+</main>
+<dialog id="guideDialog"><div class="outputHead"><h2>离线采集说明</h2><button class="transparent" id="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+<p>请将整个 HTML 文件保存到电脑后，用新版 Chrome 或 Edge 打开。浏览器不允许访问摄像头时，可用手机录一段短视频再导入。</p>
+<p>此页不连接任何在线服务，也不在本机运行唇读识别。文件只含灰度嘴部画面和尺寸、帧率等元数据。导出的 ZIP 没有加密，嘴唇或牙齿有可能暴露个人特征。请只拍摄本人，妥善保管文件。</p>
+<p>画面在刷新或清空后移除，已保存到下载目录的文件需自行管理。样本仅供个人非商业研究。</p>
+<details><summary>MediaPipe、Face Landmarker 与 fflate 许可</summary><pre>LICENSE_TEXT</pre></details>
+</dialog>

@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf
+*.avi binary
+*.task binary
+*.pt binary
+*.gz binary
+*.zip binary
+*.png binary
+*.jpg binary
+# These archives and regression tables contain byte-exact manifests.
+*.csv -text
+*.jsonl -text
+history/qwen3/** -text
+train5090/windows/remote.sh -text

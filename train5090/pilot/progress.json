@@ -1,0 +1,52 @@
+{
+  "device": "cpu",
+  "torch": "2.7.1+cpu",
+  "seed": 5090,
+  "beam": 6,
+  "split_clips": {
+    "train": 60,
+    "valid": 10,
+    "benchmark": 60
+  },
+  "validation": {
+    "0": {
+      "errors": 38,
+      "chars": 67,
+      "cer_pct": 56.7164,
+      "exact": 1,
+      "clips": 10
+    },
+    "1": {
+      "errors": 29,
+      "chars": 67,
+      "cer_pct": 43.2836,
+      "exact": 3,
+      "clips": 10
+    },
+    "3": {
+      "errors": 22,
+      "chars": 67,
+      "cer_pct": 32.8358,
+      "exact": 3,
+      "clips": 10
+    },
+    "5": {
+      "errors": 20,
+      "chars": 67,
+      "cer_pct": 29.8507,
+      "exact": 3,
+      "clips": 10
+    }
+  },
+  "loss": [
+    1.5414259910583497,
+    1.1976251661777497,
+    0.8561163961887359,
+    0.5450074225664139,
+    0.3852350264787674
+  ],
+  "parameters": 148320,
+  "chosen": 5,
+  "passed_valid": true,
+  "auto_deploy": false
+}

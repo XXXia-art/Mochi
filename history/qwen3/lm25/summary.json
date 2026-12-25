@@ -1,0 +1,186 @@
+{
+  "ok": true,
+  "clips": 60,
+  "characters": 406,
+  "cer_unit": "percent",
+  "paired_against": "before",
+  "candidates": {
+    "k_histogram": {
+      "3": 60
+    },
+    "rows_with_duplicates": 0,
+    "before_in_list": 60,
+    "selected_in_list": 60
+  },
+  "results": {
+    "before": {
+      "errors": 175,
+      "exact": 11,
+      "out_chars": 417,
+      "changed": 0,
+      "better": 0,
+      "worse": 0,
+      "equal": 60,
+      "changed_equal": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "outside_candidates": 0,
+      "cer": 43.10344827586207,
+      "exact_pct": 18.333333333333332,
+      "errors_delta": 0,
+      "cer_delta_pp": 0.0,
+      "cer_delta_ci95pp": [
+        0.0,
+        0.0
+      ],
+      "speakers_better_worse_equal": [
+        0,
+        0,
+        10
+      ],
+      "intact": {
+        "clips": 38,
+        "characters": 258,
+        "errors": 117,
+        "cer": 45.348837209302324,
+        "exact": 5
+      },
+      "rel_error_reduction_pct": 0.0
+    },
+    "after": {
+      "errors": 166,
+      "exact": 10,
+      "out_chars": 416,
+      "changed": 24,
+      "better": 11,
+      "worse": 3,
+      "equal": 46,
+      "changed_equal": 10,
+      "correct_to_wrong": 1,
+      "wrong_to_correct": 0,
+      "outside_candidates": 3,
+      "cer": 40.88669950738916,
+      "exact_pct": 16.666666666666668,
+      "errors_delta": -9,
+      "cer_delta_pp": -2.2167487684729066,
+      "cer_delta_ci95pp": [
+        -4.250132978723404,
+        -0.6976744186046512
+      ],
+      "speakers_better_worse_equal": [
+        5,
+        0,
+        5
+      ],
+      "intact": {
+        "clips": 38,
+        "characters": 258,
+        "errors": 110,
+        "cer": 42.63565891472868,
+        "exact": 5
+      },
+      "rel_error_reduction_pct": 5.142857142857143
+    },
+    "selected": {
+      "errors": 165,
+      "exact": 12,
+      "out_chars": 414,
+      "changed": 24,
+      "better": 10,
+      "worse": 3,
+      "equal": 47,
+      "changed_equal": 11,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 1,
+      "outside_candidates": 0,
+      "cer": 40.64039408866995,
+      "exact_pct": 20.0,
+      "errors_delta": -10,
+      "cer_delta_pp": -2.4630541871921183,
+      "cer_delta_ci95pp": [
+        -7.788944723618091,
+        1.6394404679442693
+      ],
+      "speakers_better_worse_equal": [
+        4,
+        3,
+        3
+      ],
+      "intact": {
+        "clips": 38,
+        "characters": 258,
+        "errors": 110,
+        "cer": 42.63565891472868,
+        "exact": 5
+      },
+      "rel_error_reduction_pct": 5.714285714285714
+    },
+    "generated": {
+      "errors": 166,
+      "exact": 11,
+      "out_chars": 414,
+      "changed": 29,
+      "better": 13,
+      "worse": 5,
+      "equal": 42,
+      "changed_equal": 11,
+      "correct_to_wrong": 1,
+      "wrong_to_correct": 1,
+      "outside_candidates": 3,
+      "cer": 40.88669950738916,
+      "exact_pct": 18.333333333333332,
+      "errors_delta": -9,
+      "cer_delta_pp": -2.2167487684729066,
+      "cer_delta_ci95pp": [
+        -6.0,
+        1.0
+      ],
+      "speakers_better_worse_equal": [
+        5,
+        2,
+        3
+      ],
+      "intact": {
+        "clips": 38,
+        "characters": 258,
+        "errors": 111,
+        "cer": 43.02325581395349,
+        "exact": 5
+      },
+      "rel_error_reduction_pct": 5.142857142857143
+    },
+    "oracle@K": {
+      "errors": 145,
+      "exact": 13,
+      "out_chars": 414,
+      "changed": 18,
+      "better": 18,
+      "worse": 0,
+      "equal": 42,
+      "changed_equal": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 2,
+      "outside_candidates": 0,
+      "cer": 35.714285714285715,
+      "exact_pct": 21.666666666666668,
+      "errors_delta": -30,
+      "cer_delta_pp": -7.389162561576355
+    }
+  },
+  "decision_counts": {
+    "unchanged": 31,
+    "accepted": 24,
+    "edit_budget": 4,
+    "polarity_or_number": 1
+  },
+  "source_sha256": {
+    "../compare25/results/pairs.csv": "49fb4b6be3a89a3ec3b3469e56c728ac84f3519befeba83c9f46f3bd7b37e4af",
+    "visual.jsonl": "952e0f205a9b01ad4a82aa19d84bcb92dda9032f0612d2ff8df0b1f13274796f",
+    "predictions.jsonl": "b89b4d04105bf95d9ac0c45fdae88705aa3e8480421adfe232acfebe21312937"
+  },
+  "two_requests_in_seconds": {
+    "median": 4.225899999999999,
+    "p95": 4.76667,
+    "sum": 257.1776
+  }
+}

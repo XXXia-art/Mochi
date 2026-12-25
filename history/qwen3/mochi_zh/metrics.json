@@ -1,0 +1,436 @@
+{
+  "dataset": "BAAI/Chinese-LiPS",
+  "revision": "db96948538811029011eee44602438a26710ecd9",
+  "visual_only": true,
+  "true_unvoiced": false,
+  "model": "ReflectionL/CNVSRC2025Baseline",
+  "model_revision": "b16f238d0df860da7e3b9834f959780b1d388f44",
+  "bootstrap": {
+    "draws": 20000,
+    "unit": "speaker",
+    "seed": 241224
+  },
+  "free_dictation": {
+    "test": {
+      "speakers": 21,
+      "base": {
+        "clips": 289,
+        "ref_chars": 4379,
+        "greedy_ctc_errors": 3132,
+        "greedy_ctc_exact": 4,
+        "free_errors": 3134,
+        "free_cer_pct": 71.57,
+        "free_exact": 11,
+        "output_chars": 4017,
+        "support_kept": 480,
+        "support_aligned_correct": 432
+      },
+      "5": {
+        "clips": 289,
+        "ref_chars": 4379,
+        "greedy_ctc_errors": 2968,
+        "greedy_ctc_exact": 3,
+        "free_errors": 2958,
+        "free_cer_pct": 67.55,
+        "free_exact": 12
+      },
+      "15": {
+        "clips": 289,
+        "ref_chars": 4379,
+        "greedy_ctc_errors": 2939,
+        "greedy_ctc_exact": 5,
+        "free_errors": 2914,
+        "free_cer_pct": 66.54,
+        "free_exact": 12,
+        "output_chars": 3746,
+        "support_kept": 454,
+        "support_aligned_correct": 426
+      },
+      "delta5": {
+        "difference_pp": -4.019,
+        "ci95_pp": [
+          -5.39,
+          -2.64
+        ],
+        "speakers_lower": 17,
+        "tied": 1,
+        "higher": 3
+      },
+      "delta15": {
+        "difference_pp": -5.024,
+        "ci95_pp": [
+          -7.02,
+          -3.35
+        ],
+        "speakers_lower": 18,
+        "tied": 1,
+        "higher": 2
+      },
+      "15_versus_5": {
+        "difference_pp": -1.005,
+        "ci95_pp": [
+          -2.63,
+          0.34
+        ],
+        "speakers_lower": 7,
+        "tied": 10,
+        "higher": 4
+      }
+    },
+    "replication": {
+      "speakers": 21,
+      "base": {
+        "clips": 105,
+        "ref_chars": 1561,
+        "greedy_ctc_errors": 1075,
+        "greedy_ctc_exact": 0,
+        "free_errors": 995,
+        "free_cer_pct": 63.74,
+        "free_exact": 5,
+        "output_chars": 1385,
+        "support_kept": 198,
+        "support_aligned_correct": 185
+      },
+      "5": {
+        "clips": 105,
+        "ref_chars": 1561,
+        "greedy_ctc_errors": 1008,
+        "greedy_ctc_exact": 0,
+        "free_errors": 941,
+        "free_cer_pct": 60.28,
+        "free_exact": 4,
+        "output_chars": 1387,
+        "support_kept": 214,
+        "support_aligned_correct": 201
+      },
+      "15": {
+        "clips": 105,
+        "ref_chars": 1561,
+        "greedy_ctc_errors": 990,
+        "greedy_ctc_exact": 0,
+        "free_errors": 930,
+        "free_cer_pct": 59.58,
+        "free_exact": 4,
+        "output_chars": 1356,
+        "support_kept": 222,
+        "support_aligned_correct": 206
+      },
+      "delta5": {
+        "difference_pp": -3.459,
+        "ci95_pp": [
+          -6.11,
+          -1.1
+        ],
+        "speakers_lower": 14,
+        "tied": 4,
+        "higher": 3
+      },
+      "delta15": {
+        "difference_pp": -4.164,
+        "ci95_pp": [
+          -7.27,
+          -1.18
+        ],
+        "speakers_lower": 13,
+        "tied": 4,
+        "higher": 4
+      },
+      "15_versus_5": {
+        "difference_pp": -0.705,
+        "ci95_pp": [
+          -2.43,
+          0.81
+        ],
+        "speakers_lower": 5,
+        "tied": 13,
+        "higher": 3
+      }
+    },
+    "brief": {
+      "speakers": 15,
+      "base": {
+        "clips": 75,
+        "ref_chars": 1068,
+        "greedy_ctc_errors": 794,
+        "greedy_ctc_exact": 0,
+        "free_errors": 780,
+        "free_cer_pct": 73.03,
+        "free_exact": 1,
+        "output_chars": 1049,
+        "support_kept": 97,
+        "support_aligned_correct": 86
+      },
+      "5": {
+        "clips": 75,
+        "ref_chars": 1068,
+        "greedy_ctc_errors": 770,
+        "greedy_ctc_exact": 0,
+        "free_errors": 741,
+        "free_cer_pct": 69.38,
+        "free_exact": 1,
+        "output_chars": 1022,
+        "support_kept": 101,
+        "support_aligned_correct": 90
+      },
+      "15": {
+        "clips": 75,
+        "ref_chars": 1068,
+        "greedy_ctc_errors": 775,
+        "greedy_ctc_exact": 0,
+        "free_errors": 720,
+        "free_cer_pct": 67.42,
+        "free_exact": 1,
+        "output_chars": 952,
+        "support_kept": 94,
+        "support_aligned_correct": 88
+      },
+      "delta5": {
+        "difference_pp": -3.652,
+        "ci95_pp": [
+          -6.17,
+          -1.56
+        ],
+        "speakers_lower": 11,
+        "tied": 3,
+        "higher": 1
+      },
+      "delta15": {
+        "difference_pp": -5.618,
+        "ci95_pp": [
+          -8.17,
+          -3.24
+        ],
+        "speakers_lower": 12,
+        "tied": 3,
+        "higher": 0
+      },
+      "15_versus_5": {
+        "difference_pp": -1.966,
+        "ci95_pp": [
+          -3.82,
+          -0.38
+        ],
+        "speakers_lower": 6,
+        "tied": 8,
+        "higher": 1
+      }
+    }
+  },
+  "pooled_descriptive": {
+    "speakers": 57,
+    "clips": 469,
+    "characters": 7008,
+    "base": {
+      "error_count": 4909,
+      "cer_pct": 70.05,
+      "exact": 17
+    },
+    "5": {
+      "error_count": 4640,
+      "cer_pct": 66.21,
+      "exact": 17
+    },
+    "15": {
+      "error_count": 4564,
+      "cer_pct": 65.13,
+      "exact": 17
+    }
+  },
+  "phrase_recognition": {
+    "val": {
+      "suite": "val",
+      "counts": {
+        "closed": {
+          "clips": 70,
+          "raw_1": 60,
+          "raw_3": 64,
+          "normalized_1": 70,
+          "normalized_3": 70,
+          "pinyin_1": 70,
+          "pinyin_3": 70,
+          "candidate": 63,
+          "correct_single": 63,
+          "incorrect_single": 0,
+          "absent_single": 1,
+          "absent_suggested": 1,
+          "unknown": 6,
+          "ambiguous": 1
+        },
+        "default_outside": {
+          "unknown": 70
+        },
+        "closed_up_to_5": {
+          "clips": 3,
+          "raw_1": 3,
+          "raw_3": 3,
+          "normalized_1": 3,
+          "normalized_3": 3,
+          "pinyin_1": 3,
+          "pinyin_3": 3,
+          "candidate": 3,
+          "correct_single": 3,
+          "incorrect_single": 0,
+          "absent_single": 1,
+          "absent_suggested": 1
+        }
+      },
+      "epochs": 0,
+      "phrase_count": 70,
+      "closed_delta": {
+        "speakers": 9,
+        "delta_pp": 14.285714285714286,
+        "ci95_pp": [
+          6.382978723404255,
+          37.5
+        ],
+        "lower": 0,
+        "equal": 3,
+        "higher": 6
+      }
+    },
+    "test": {
+      "suite": "test",
+      "counts": {
+        "closed": {
+          "clips": 205,
+          "raw_1": 139,
+          "raw_3": 160,
+          "normalized_1": 186,
+          "normalized_3": 194,
+          "pinyin_1": 193,
+          "pinyin_3": 198,
+          "ambiguous": 15,
+          "correct_single": 148,
+          "incorrect_single": 1,
+          "absent_single": 4,
+          "absent_suggested": 20,
+          "candidate": 149,
+          "unknown": 41
+        },
+        "default_outside": {
+          "unknown": 202,
+          "ambiguous": 3
+        },
+        "closed_up_to_5": {
+          "clips": 14,
+          "raw_1": 10,
+          "raw_3": 12,
+          "normalized_1": 10,
+          "normalized_3": 13,
+          "pinyin_1": 12,
+          "pinyin_3": 13,
+          "candidate": 8,
+          "correct_single": 8,
+          "incorrect_single": 0,
+          "absent_single": 2,
+          "absent_suggested": 2,
+          "unknown": 5,
+          "ambiguous": 1
+        }
+      },
+      "epochs": 0,
+      "phrase_count": 203,
+      "closed_delta": {
+        "speakers": 15,
+        "delta_pp": 26.341463414634145,
+        "ci95_pp": [
+          10.118880417335474,
+          47.685363247863236
+        ],
+        "lower": 0,
+        "equal": 7,
+        "higher": 8
+      }
+    },
+    "short": {
+      "suite": "short",
+      "counts": {
+        "closed": {
+          "clips": 159,
+          "raw_1": 102,
+          "raw_3": 124,
+          "normalized_1": 133,
+          "normalized_3": 147,
+          "pinyin_1": 137,
+          "pinyin_3": 147,
+          "candidate": 116,
+          "correct_single": 113,
+          "incorrect_single": 3,
+          "absent_single": 8,
+          "absent_suggested": 19,
+          "unknown": 31,
+          "ambiguous": 12
+        },
+        "default_outside": {
+          "unknown": 150,
+          "ambiguous": 6,
+          "candidate": 3
+        },
+        "closed_up_to_5": {
+          "clips": 48,
+          "raw_1": 29,
+          "raw_3": 41,
+          "normalized_1": 37,
+          "normalized_3": 44,
+          "pinyin_1": 39,
+          "pinyin_3": 43,
+          "candidate": 37,
+          "correct_single": 36,
+          "incorrect_single": 1,
+          "absent_single": 5,
+          "absent_suggested": 8,
+          "unknown": 8,
+          "ambiguous": 3
+        }
+      },
+      "epochs": 0,
+      "phrase_count": 156,
+      "closed_delta": {
+        "speakers": 66,
+        "delta_pp": 22.0125786163522,
+        "ci95_pp": [
+          14.52513966480447,
+          30.718954248366014
+        ],
+        "lower": 0,
+        "equal": 39,
+        "higher": 27
+      }
+    }
+  },
+  "reversed_control": {
+    "clips": 159,
+    "first": 2,
+    "top3": 8,
+    "single": 10,
+    "correct": 0,
+    "ambiguous": 18,
+    "unknown": 131
+  },
+  "full_face_28": {
+    "characters": 319,
+    "provided_crops_ctc_errors": 237,
+    "python_ctc_errors": 232,
+    "browser_ctc_errors": 231,
+    "python_first": 26,
+    "browser_first": 25,
+    "browser_errors_missing_after_reset": 0
+  },
+  "time_scale_dev": {
+    "characters": 1894,
+    "scale": [
+      0.8,
+      0.9,
+      1,
+      1.1,
+      1.2
+    ],
+    "greedy_ctc_errors": [
+      1398,
+      1371,
+      1311,
+      1391,
+      1434
+    ]
+  }
+}

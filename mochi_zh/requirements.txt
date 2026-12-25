@@ -1,0 +1,6 @@
+numpy==2.3.5
+opencv-contrib-python==4.13.0.92 ; sys_platform == "darwin"
+opencv-contrib-python==5.1.0.95 ; sys_platform != "darwin"
+mediapipe==0.10.35
+pypinyin==0.56.0
+certifi>=2025.4.26

@@ -1,0 +1,38 @@
+"silent articulation" "lipreading" "Mandarin" video dataset 6
+Visual speech recognition : from traditional to deep learning frameworks 2018 https://doi.org/10.5075/epfl-thesis-8799
+The Trumpet of the Swan: Decoding Lip Language for Speech-impaired Users through COTS Earbuds 2025 https://doi.org/10.1145/3770648
+An Overview of Deep-Learning-Based Audio-Visual Speech Enhancement and Separation 2021 https://doi.org/10.1109/taslp.2021.3066303
+Decoding silent speech: a machine learning perspective on data, methods, and frameworks 2025 https://doi.org/10.1007/s00521-024-10456-z
+SVoice: Enabling Voice Communication in Silence via Acoustic Sensing on Commodity Devices 2022 https://doi.org/10.1145/3560905.3568530
+Metric-Based Few-Shot Learning Framework for User-Defined Vocabulary Registration in Electromyography-Based Silent Speech Interfaces 2026 https://doi.org/10.21203/rs.3.rs-10426456/v1
+HTTP Error 429: Too Many Requests
+"mouthed" silent mandarin lipreading 166
+LipNet: End-to-End Sentence-level Lipreading 2016 https://doi.org/10.48550/arxiv.1611.01599
+Visual scanning patterns of a talking face when evaluating phonetic information in a native and non-native language 2024 https://doi.org/10.1371/journal.pone.0304150
+LCANet: End-to-End Lipreading with Cascaded Attention-CTC 2018 https://doi.org/10.1109/fg.2018.00088
+Towards Practical Lipreading with Distilled and Efficient Models 2021 https://doi.org/10.1109/icassp39728.2021.9415063
+Visual Speech Enhancement 2018 https://doi.org/10.21437/interspeech.2018-1955
+A Cascade Sequence-to-Sequence Model for Chinese Mandarin Lip Reading 2019 https://doi.org/10.1145/3338533.3366579
+LipLearner: Customizable Silent Speech Interactions on Mobile Devices 2023 https://doi.org/10.1145/3544548.3581465
+Cross-Modal Masking for Robust Silent Speech Synthesis Using sEMG and Lipreading 2026 https://doi.org/10.48550/arxiv.2606.09667
+Large-Scale Visual Speech Recognition 2019 https://doi.org/10.21437/interspeech.2019-1669
+"silent" "lip-reading" "Chinese" optical silent speech video 129
+LipType: A Silent Speech Recognizer Augmented with an Independent Repair Model 2021 https://doi.org/10.1145/3411764.3445565
+LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading 2022 https://doi.org/10.1109/tnnls.2022.3191677
+Silent speech interfaces 2009 https://doi.org/10.1016/j.specom.2009.08.002
+Diverse Pose Lip-Reading Framework 2022 https://doi.org/10.3390/app12199532
+Advances and Challenges in Deep Lip Reading 2021 https://doi.org/10.48550/arxiv.2110.07879
+Harnessing AI for Speech Reconstruction using Multi-view Silent Video Feed 2018 https://doi.org/10.1145/3240508.3241911
+Crime Investigation Using Lip Reading 2024 None
+Survey on automatic lip-reading in the era of deep learning 2018 https://doi.org/10.1016/j.imavis.2018.07.002
+Understanding Pictograph with Facial Features: End-to-End Sentence-Level Lip Reading of Chinese 2019 https://doi.org/10.1609/aaai.v33i01.33019211
+silent vs voiced lip reading Mandarin visual speech 1058
+LipSound2: Self-Supervised Pre-Training for Lip-to-Speech Reconstruction and Lip Reading 2022 https://doi.org/10.1109/tnnls.2022.3191677
+Lip-Reading Driven Deep Learning Approach for Speech Enhancement 2019 https://doi.org/10.1109/tetci.2019.2917039
+Large-Scale Visual Speech Recognition 2019 https://doi.org/10.21437/interspeech.2019-1669
+Visual speech recognition for multiple languages in the wild 2022 https://doi.org/10.1038/s42256-022-00550-z
+Advances and Challenges in Deep Lip Reading 2021 https://doi.org/10.48550/arxiv.2110.07879
+Lip-to-Speech Synthesis for Arbitrary Speakers in the Wild 2022 https://doi.org/10.1145/3503161.3548081
+Lip Reading in Cantonese 2022 https://doi.org/10.1109/access.2022.3204677
+Deep Learning for Visual Speech Analysis: A Survey 2024 https://doi.org/10.1109/tpami.2024.3376710
+An Audio-Ultrasound Synchronized Database of Tongue Movement for Mandarin speech 2025 https://doi.org/10.1038/s41597-025-04917-w
